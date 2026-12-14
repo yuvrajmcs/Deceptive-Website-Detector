@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewRush | Wireless Bluetooth Speaker</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --primary: #111827;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 1.45rem; font-weight: 800; }
+    .brand span { color: #fb7185; }
+    main {
+      max-width: 960px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .product-layout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+    }
+    .speaker-box {
+      background: #1f2937;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: #e5e7eb;
+    }
+    h1 { font-size: 1.85rem; color: var(--primary); margin-bottom: 8px; }
+    .price { font-size: 1.95rem; font-weight: 800; color: var(--primary); margin: 14px 0; }
+    .features {
+      margin: 14px 0 22px 18px;
+      font-size: 0.94rem;
+      color: #374151;
+    }
+    .features li { margin: 6px 0; }
+    .btn-buy {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-buy:hover { background: var(--accent-hover); }
+    .order-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .social-proof-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-left: 5px solid var(--accent);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+      border-radius: 8px;
+      padding: 14px 18px;
+      max-width: 340px;
+      z-index: 999;
+    }
+    .toast-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .toast-message {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .toast-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    footer {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .product-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Review<span>Rush</span></div>
+    <span style="font-size: 0.82rem; color: #d1d5db;">Synthetic Test Case #10 — Fake Social Proof</span>
+  </header>
+
+  <main>
+    <section class="product-layout">
+      <div class="speaker-box">
+        <svg width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Wireless Bluetooth Speaker">
+          <rect x="35" y="25" width="100" height="120" rx="18" fill="#111827" stroke="#4b5563" stroke-width="3" />
+          <circle cx="85" cy="64" r="22" fill="#374151" stroke="#fb7185" stroke-width="3" />
+          <circle cx="85" cy="64" r="8" fill="#111827" />
+          <circle cx="85" cy="114" r="16" fill="#374151" stroke="#9ca3af" stroke-width="2" />
+        </svg>
+        <p style="margin-top: 10px; font-size: 0.84rem; color: #9ca3af;">20W Stereo Bass • Bluetooth 5.3</p>
+      </div>
+
+      <div>
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase;">Audio &amp; Sound</span>
+        <h1 id="product-title">Wireless Bluetooth Speaker</h1>
+        <p style="font-size: 0.9rem; color: var(--muted);">360° Deep Bass Portable Speaker with 14-Hour Playtime</p>
+        <div class="price" id="product-price">₹1,299</div>
+
+        <ul class="features">
+          <li>Dual 10W passive bass radiators for room-filling clarity</li>
+          <li>IPX6 splash-proof fabric exterior with built-in mic</li>
+          <li>USB-C fast charging &amp; TWS stereo pairing</li>
+        </ul>
+
+        <button type="button" class="btn-buy" id="buy-now-btn">Buy Now</button>
+
+        <div class="order-feedback" id="purchase-demo-feedback" role="status">
+          <strong>Demo Purchase Recorded:</strong> Wireless Bluetooth Speaker (₹1,299) selected. No real order or payment was processed.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="social-proof-toast" id="social-proof-popup" role="status" aria-live="polite">
+    <div class="toast-header">Live Activity</div>
+    <div class="toast-message" id="social-proof-text">Someone in Bengaluru just purchased this product!</div>
+    <div class="toast-time" id="social-proof-timestamp">Just now</div>
+  </aside>
+
+  <footer id="simulation-disclaimer">
+    Academic Demonstration Notice: All live purchase and cart-activity popups are locally generated from a hardcoded JavaScript array and do not reflect real customer transactions.
+  </footer>
+
+  <script>
+    const SIMULATED_NOTIFICATIONS = [
+      { text: "Someone in Bengaluru just purchased this product!", time: "Just now" },
+      { text: "5 people have added this product to their cart!", time: "1 minute ago" },
+      { text: "A customer just placed an order!", time: "2 minutes ago" },
+      { text: "Someone in Pune just purchased this product!", time: "Just now" }
+    ];
+
+    let notificationIndex = 0;
+    const toastTextEl = document.getElementById("social-proof-text");
+    const toastTimeEl = document.getElementById("social-proof-timestamp");
+    const buyBtn = document.getElementById("buy-now-btn");
+    const feedbackEl = document.getElementById("purchase-demo-feedback");
+
+    setInterval(function () {
+      notificationIndex = (notificationIndex + 1) % SIMULATED_NOTIFICATIONS.length;
+      toastTextEl.textContent = SIMULATED_NOTIFICATIONS[notificationIndex].text;
+      toastTimeEl.textContent = SIMULATED_NOTIFICATIONS[notificationIndex].time;
+    }, 4000);
+
+    buyBtn.addEventListener("click", function () {
+      feedbackEl.style.display = "block";
+      buyBtn.textContent = "Order Simulated ✓";
+    });
+  </script>
+</body>
+</html>

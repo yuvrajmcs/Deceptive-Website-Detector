@@ -1,0 +1,149 @@
+{
+  "id": "09f565f1d7d241af920b8deef9ed5622",
+  "url": "https://www.firstcry.com/boutique/unwrap-the-joy-of-christmas-up-to-14y/40966?ref2=homepage&c=BTQXMAS",
+  "final_url": "https://www.firstcry.com/boutique/unwrap-the-joy-of-christmas-up-to-14y/40966?ref2=homepage&c=BTQXMAS",
+  "title": "Unwrap the Joy of Christmas | Up to 14Y Launching Christmas Collection Online Shopping at FirstCry.com",
+  "scanned_at": "2026-12-14T12:48:56+00:00",
+  "scan_status": "completed_with_warnings",
+  "warning": "Browser reported 1 script error(s) while loading the page.",
+  "summary": "1 potential indicator(s) flagged; behaviour checks recorded 0 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 1 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 1,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 1
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "false_urgency",
+      "status": "potential",
+      "evidence": "Urgency phrase: \"Boutique ends in 9 days & 15 hours\"",
+      "explanation": "Urgent wording can rush a decision. A genuine deadline is legitimate, so this is only an indicator.",
+      "confidence": 0.45,
+      "selector": null,
+      "kind": "phrase",
+      "id": "F1",
+      "title": "False urgency",
+      "box": null,
+      "verification": {
+        "pattern": "false_urgency",
+        "finding_id": "F1",
+        "expected_action": "No supported test",
+        "observed_outcome": "Only countdown timers can be tested",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 1,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 150,
+    "links": 250,
+    "inputs": 3,
+    "forms": 1
+  },
+  "extracted": {
+    "buttons": [
+      "Select location"
+    ],
+    "links": [
+      "Support",
+      "Track Order",
+      "FirstCry Parenting",
+      "Shortlist",
+      "0 Cart",
+      "ALL CATEGORIES",
+      "BOY FASHION",
+      "GIRL FASHION",
+      "FOOTWEAR",
+      "TOYS",
+      "DIAPERING",
+      "GEAR",
+      "FEEDING",
+      "BATH",
+      "NURSERY",
+      "MOMS",
+      "HEALTH",
+      "BOUTIQUES"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://jarvis.fcappservices.in/api/getHTMLTemplateByUrl",
+    "POST https://www.firstcry.com/region/localityinfo",
+    "POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1205426725&t=pageview&_s=1&dl=https%3A%2F%2Fwww.firstcry.com%2Fboutique%2Funwrap-the-joy-of-christmas-up-to-14y%2F40966%3Fref2%3Dhomepage%26c%3",
+    "POST https://jarvis.fcappservices.in/api/getAuthToken",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxWMD89wVuHUNnOOzh3roxf95AdSDGrl2Q7MNyiR_7_KFXEnPDO-XW0g3E0ZetYStQUqYjrzLYkiJHgwbeSTDuB-FjsaqHw5IFfjop0BbZZiU8TeO4JAX4cU_VV2NOobNHKLMYdbag==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUaqRpPQfspYUlj05DBZDGSXihShu4OdjMw4idIk3WYwXLn4EEucoIZ8tBH8FHzHLoyY8sk_Kngwmeiw_UMQnajT7n-AnzS8UyYFQIH11ZqdkclmFccpBnfTdPXKso99uw-UzvU1w==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxVTrBOY9HmH4IEDOZuHhXPztBnGuh3L0NIKx6a0NirF2AyaM6ybwQ34CmZ8GhF1wrNnjzHgNB1AMrvDuHBBX2uhni0SHePQukUiReMZgXlE2tSg6aJUa6Uta264lIPZfof_O6Q82A=="
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

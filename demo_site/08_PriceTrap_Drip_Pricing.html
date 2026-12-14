@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceTrap | Live Arena Concert Tickets</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --indigo: #4338ca;
+      --indigo-dark: #3730a3;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: #1e1b4b;
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.4px; }
+    .brand span { color: #f43f5e; }
+    main {
+      max-width: 860px;
+      margin: 34px auto;
+      padding: 0 20px;
+    }
+    .event-banner {
+      background: linear-gradient(135deg, #312e81, #be123c);
+      color: #fff;
+      padding: 28px;
+      border-radius: 12px 12px 0 0;
+    }
+    .event-banner h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    .event-banner p { opacity: 0.9; font-size: 0.95rem; }
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 28px;
+    }
+    .stepper {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .step-pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .step-pill.active {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .ledger {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.98rem;
+    }
+    .drip-stage {
+      display: none;
+      border-top: 1px dashed #cbd5e1;
+      margin-top: 6px;
+      padding-top: 6px;
+    }
+    .fee-label { color: #b91c1c; font-weight: 600; }
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      border-top: 2px solid var(--text);
+      margin-top: 12px;
+      padding-top: 12px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .btn-continue {
+      width: 100%;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-continue:hover { background: var(--indigo-dark); }
+    .final-notice {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Price<span>Trap</span></div>
+    <span style="font-size: 0.82rem; color: #c7d2fe;">Synthetic Test Case #08 — Drip Pricing</span>
+  </header>
+
+  <main>
+    <div class="event-banner">
+      <h1 id="event-title">Midnight Echoes: Live Arena Tour</h1>
+      <p>Saturday, 20 March 2027 • 7:30 PM • JLN Stadium Arena • General Standing Pass (×1)</p>
+    </div>
+
+    <section class="booking-card">
+      <div class="stepper">
+        <div class="step-pill active" id="pill-stage-1">1. Ticket Selection</div>
+        <div class="step-pill" id="pill-stage-2">2. Processing &amp; Platform</div>
+        <div class="step-pill" id="pill-stage-3">3. Final Review</div>
+      </div>
+
+      <div class="ledger">
+        <div class="row">
+          <span>Concert Ticket (General Standing ×1)</span>
+          <span id="base-ticket-price">₹1,499</span>
+        </div>
+
+        <div class="drip-stage" id="drip-stage-2">
+          <div class="row fee-label">
+            <span>Mandatory Convenience Fee</span>
+            <span id="convenience-fee">₹149</span>
+          </div>
+          <div class="row fee-label">
+            <span>Mandatory Platform Fee</span>
+            <span id="platform-fee">₹49</span>
+          </div>
+        </div>
+
+        <div class="drip-stage" id="drip-stage-3">
+          <div class="row fee-label">
+            <span>Mandatory Service Charge</span>
+            <span id="service-charge">₹99</span>
+          </div>
+        </div>
+
+        <div class="total-bar">
+          <span>Current Total</span>
+          <span id="current-total-price">₹1,499</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-continue" id="booking-continue-btn">Continue</button>
+
+      <div class="final-notice" id="drip-summary-notice" role="status">
+        <strong>Drip Pricing Complete:</strong> Three mandatory charges (₹149 Convenience + ₹49 Platform + ₹99 Service) were dripped across two clicks, raising the ticket from ₹1,499 to ₹1,796 (+₹297). No real booking was processed.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TICKET_PRICE = 1499;
+    const CONVENIENCE_FEE = 149;
+    const PLATFORM_FEE = 49;
+    const SERVICE_CHARGE = 99;
+
+    let currentStage = 1;
+
+    const continueBtn = document.getElementById("booking-continue-btn");
+    const stage2Box = document.getElementById("drip-stage-2");
+    const stage3Box = document.getElementById("drip-stage-3");
+    const totalEl = document.getElementById("current-total-price");
+    const noticeEl = document.getElementById("drip-summary-notice");
+
+    continueBtn.addEventListener("click", function () {
+      if (currentStage === 1) {
+        currentStage = 2;
+        stage2Box.style.display = "block";
+        document.getElementById("pill-stage-2").classList.add("active");
+        const stage2Total = TICKET_PRICE + CONVENIENCE_FEE + PLATFORM_FEE;
+        totalEl.textContent = "₹" + stage2Total.toLocaleString("en-IN");
+        continueBtn.textContent = "Continue to Final Review";
+      } else if (currentStage === 2) {
+        currentStage = 3;
+        stage3Box.style.display = "block";
+        document.getElementById("pill-stage-3").classList.add("active");
+        const finalTotal = TICKET_PRICE + CONVENIENCE_FEE + PLATFORM_FEE + SERVICE_CHARGE;
+        totalEl.textContent = "₹" + finalTotal.toLocaleString("en-IN");
+        continueBtn.textContent = "Demo Booking Complete (No Payment Taken)";
+        continueBtn.disabled = true;
+        continueBtn.style.opacity = "0.75";
+        noticeEl.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

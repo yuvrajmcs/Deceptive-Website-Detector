@@ -1,0 +1,44 @@
+/* Every colour in the app lives here.  Components use the variables only. */
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --bg: #F6F7FB; --surface: #FFFFFF; --subtle: #F3F4F8; --border: #E5E7EB;
+  --text: #111827; --muted: #6B7280; --faint: #9CA3AF;
+  --accent: #4F46E5; --on-accent: #FFFFFF; --accent-soft: #E0E7FF; --accent-on-soft: #4338CA; --accent-deep: #312E81;
+  --success: #10B981; --success-soft: #D1FAE5; --success-text: #065F46;
+  --warning: #F97316; --warning-soft: #FFEDD5; --warning-text: #7C2D12;
+  --danger: #EF4444; --danger-soft: #FEE2E2; --danger-text: #B91C1C;
+  --aurora-blue: #93C5FD; --aurora-violet: #C4B5FD; --aurora-pink: #F9A8D4;
+  --aurora-mint: #6EE7B7; --aurora-peach: #FDBA74; --aurora-sun: #FDE68A;
+  --aurora-opacity: .55;
+  --chart-1: #4F46E5; --chart-2: #F59E0B; --chart-3: #10B981; --chart-4: #EC4899; --chart-5: #94A3B8;
+  --headline-gradient: linear-gradient(100deg, #4F46E5, #EC4899 55%, #F97316);
+  --glass: rgb(246 247 251 / .72);
+  --backdrop: rgb(17 24 39 / .38);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / .04);
+  --shadow-pop: 0 12px 32px rgb(16 24 40 / .12), 0 2px 6px rgb(16 24 40 / .06);
+  --shadow-hero: 0 10px 28px rgb(79 70 229 / .18);
+  --r-control: 12px; --r-card: 16px; --r-feature: 20px; --r-cta: 28px;
+  --spring: cubic-bezier(.34, 1.45, .64, 1);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0D14; --surface: #12141C; --subtle: #1B1E28; --border: #262A36;
+  --text: #F3F4F6; --muted: #9CA3AF; --faint: #6B7280;
+  --accent: #818CF8; --on-accent: #0B0D14; --accent-soft: #312E81; --accent-on-soft: #E0E7FF; --accent-deep: #C7D2FE;
+  --success: #34D399; --success-soft: #0C2F25; --success-text: #A7F3D0;
+  --warning: #FB923C; --warning-soft: #3A2012; --warning-text: #FED7AA;
+  --danger: #F87171; --danger-soft: #3B1619; --danger-text: #FECACA;
+  --aurora-opacity: .28;
+  --chart-1: #818CF8;
+  --headline-gradient: linear-gradient(100deg, #818CF8, #F472B6 55%, #FB923C);
+  --glass: rgb(11 13 20 / .72);
+  --backdrop: rgb(0 0 0 / .55);
+  --shadow-card: none;
+}

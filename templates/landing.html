@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% block body_class %}landing{% endblock %}
+{% block body %}
+<header class="navbar" id="navbar">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('index') }}">{{ ui.logo() }}<span>Deceptive Design Detector</span></a>
+    <nav aria-label="Page sections"><a href="#patterns">Patterns</a><a href="#how">How it works</a><a href="#live">Live demo</a><a href="{{ url_for('show_history') }}">History</a></nav>
+    <button type="button" class="icon-btn" data-palette aria-label="Open command palette">{{ ui.icon("search") }}</button>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><span class="on-light">{{ ui.icon("moon") }}</span><span class="on-dark">{{ ui.icon("sun") }}</span></button>
+    <a class="btn small" href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a class="btn primary small" href="#start">Audit a page</a>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    {{ ui.aurora() }}
+    <div class="wrap hero-grid">
+      <div>
+        <a class="new-pill" href="#how"><b>New</b> Promise, action, outcome tests</a>
+        <h1 class="display">Find the dark patterns hiding <span class="gradient-text">in plain sight</span></h1>
+        <p class="intro">Audit a web page for seven kinds of deceptive design, then check whether its buttons do what they promise.</p>
+        <div class="row">
+          <a class="btn primary hero-btn" href="#start" id="hero-start">Audit a page {{ ui.icon("arrow") }}</a>
+          <a class="btn hero-btn" href="#live">Watch it work</a>
+        </div>
+        <ul class="ticks">
+          <li>{{ ui.icon("check") }}Evidence for every finding</li>
+          <li>{{ ui.icon("check") }}Never submits or buys</li>
+          <li>{{ ui.icon("check") }}Says when it is unsure</li>
+        </ul>
+      </div>
+
+      <div class="orbit" id="orbit" aria-hidden="true">
+        <div class="ring ring-outer">{% for key, name, text in ui.PATTERNS[:4] %}<span style="--a: {{ loop.index0 * 90 }}deg"><b>{{ ui.icon(key) }}</b></span>{% endfor %}</div>
+        <div class="ring ring-inner">{% for key, name, text in ui.PATTERNS[4:] %}<span style="--a: {{ loop.index0 * 120 + 45 }}deg"><b>{{ ui.icon(key) }}</b></span>{% endfor %}</div>
+        <div class="mark">{{ ui.logo() }}</div>
+        <div class="float f1" data-depth="18"><span class="chip-icon">{{ ui.icon("shield") }}</span><div><strong>7</strong><small>patterns checked</small></div></div>
+        <div class="float f2" data-depth="-26"><span class="chip-icon">{{ ui.icon("layers") }}</span><div><strong>5</strong><small>behaviour tests</small></div></div>
+        <div class="float f3" data-depth="34"><span class="chip-icon">{{ ui.icon("history") }}</span><div><strong>{{ totals.audits }}</strong><small>audits saved here</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Patterns checked and tools used">
+    <div>
+      {% for copy in range(2) %}
+      <ul {{ 'aria-hidden=true' if copy }}>
+        {% for key, name, text in ui.PATTERNS %}<li>{{ ui.icon(key) }}{{ name }}</li>{% endfor %}
+        {% for name in ["Playwright", "Chromium", "Flask", "Python"] %}<li>{{ ui.icon("code") }}{{ name }}</li>{% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </div>
+
+  <section class="section reveal" aria-label="Facts">
+    <div class="wrap stats four">
+      {{ ui.stat(7, "Dark patterns checked", "shield", "violet") }}
+      {{ ui.stat(5, "Safe behaviour tests", "layers", "mint") }}
+      {{ ui.stat(6, "Honest result statuses", "check", "blue") }}
+      {{ ui.stat(15, "Synthetic test cases", "code", "peach") }}
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="wrap">
+      <header class="section-head"><p>The problem</p><h2>Text matching is not enough</h2><span>A suspicious phrase does not prove anything, and a friendly button can still do the opposite.</span></header>
+      <div class="split">
+        <article class="card pad">
+          <span class="chip-icon bad">{{ ui.icon("alert") }}</span><h3>What a scan of the words misses</h3>
+          <ul class="plain"><li>"Reject All" that keeps tracking switched on</li><li>A countdown that restarts on every visit</li><li>Fees that only appear at checkout</li></ul>
+        </article>
+        <article class="card pad glowing">
+          <span class="chip-icon">{{ ui.icon("shield") }}</span><h3>Promise, action, outcome</h3>
+          <p>The tool reads what the interface promises, performs a reversible action in an empty browser, and records what really happened.</p>
+          <ol class="flow"><li><b>Promise</b>"Reject All"</li><li><b>Action</b>Click it</li><li><b>Outcome</b>Read stored consent</li></ol>
+          <p class="muted">If the outcome cannot be observed, the report says inconclusive.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="patterns">
+    <div class="wrap">
+      <header class="section-head"><p>Coverage</p><h2>Seven patterns, explained</h2><span>Each one has its own detector and returns the exact evidence that triggered it.</span></header>
+      <div class="cards">
+        {% for key, name, text in ui.PATTERNS %}
+        <article class="card feature"><span class="chip-icon tint-{{ loop.index }}">{{ ui.icon(key) }}</span><h3>{{ name }}</h3><p>{{ text }}</p></article>
+        {% endfor %}
+        <article class="card feature more"><span class="chip-icon">{{ ui.icon("arrow") }}</span><h3>Try one</h3><p><a href="#live">Run a real audit on a sample page</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="how">
+    <div class="wrap">
+      <header class="section-head"><p>How it works</p><h2>Four steps, one report</h2><span>Scroll through the pipeline.</span></header>
+      <ol class="steps-rail" id="rail">
+        <i class="rail-fill" aria-hidden="true"></i>
+        {% for title, text, code in [
+          ("Extract", "An isolated browser with no cookies opens the page and collects text, controls, checkbox states, sizes, colours and a screenshot.", "website_data = {page_text, buttons, links, inputs, forms}"),
+          ("Detect", "Seven rule sets read that data and attach evidence, an explanation and a heuristic confidence score.", "detect_patterns(website_data)"),
+          ("Verify", "Supported findings are tested with low-risk, reversible actions. Requests that send data are blocked.", "promise → action → outcome"),
+          ("Report", "Findings, test results, coverage and limitations are combined into one page you can print or export.", "report = {findings, other_checks, categories, limitations}")] %}
+        <li class="card pad"><b>{{ loop.index }}</b><div><h3>{{ title }}</h3><p>{{ text }}</p><code>{{ code }}</code></div></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section reveal" id="live">
+    <div class="wrap">
+      <header class="section-head"><p>Live demo</p><h2>The real scanner, on a sample page</h2><span>The left panel is a test page. The right panel is what the scanner actually finds in it.</span></header>
+      {% if demo_base %}
+      <div class="demo">
+        <div class="card demo-panel">
+          <div class="card-head">
+            <div class="tabs" role="tablist" aria-label="Sample page" id="demo-tabs">
+              <i class="tab-ink" aria-hidden="true"></i>
+              {% for file, label in [("deceptive.html", "Deceptive"), ("honest.html", "Fair"), ("borderline.html", "Borderline")] %}
+              <button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-sample="{{ file }}" data-url="{{ demo_base }}{{ file }}">{{ label }}</button>
+              {% endfor %}
+            </div>
+          </div>
+          <iframe id="demo-frame" title="Sample page being audited" src="{{ url_for('demo', name='deceptive.html') }}" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe>
+        </div>
+        <div class="card demo-panel">
+          <div class="card-head"><h3>Scanner result</h3><button type="button" class="btn primary small" id="demo-run">Audit this page</button></div>
+          <div class="demo-result" id="demo-result" aria-live="polite">{{ ui.empty("Ready when you are", "Press the button to run a real audit of the page on the left.") }}</div>
+        </div>
+      </div>
+      {% else %}
+      <div class="card">{% call ui.empty("The live demo is switched off", "Restart the app with the --demo option to enable the sample pages.") %}<code>python app.py --demo</code>{% endcall %}</div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="wrap">
+      <header class="section-head"><p>Ways to use it</p><h2>Pick how you work</h2><span>All three run the same scanner on your own computer.</span></header>
+      <div class="ways">
+        <article class="card pad"><span class="chip-icon">{{ ui.icon("globe") }}</span><h3>Web app</h3><p>Paste a public address and read the report in the browser.</p><code>python app.py</code><a class="btn" href="#start">Audit a page</a></article>
+        <article class="card pad glowing"><span class="chip-icon">{{ ui.icon("layers") }}</span><h3>Demonstration mode</h3><p>Adds controlled sample pages with known tricks, ideal for showing how each test works.</p><code>python app.py --demo</code><a class="btn primary" href="#live">See the live demo</a></article>
+        <article class="card pad"><span class="chip-icon">{{ ui.icon("code") }}</span><h3>From Python</h3><p>Call the pipeline directly in your own scripts or tests.</p><code>from modules.scanner import scan</code><a class="btn" href="#how">Read the steps</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="start">
+    <div class="wrap">
+      <div class="cta">
+        {{ ui.aurora() }}
+        <h2>Audit a page now</h2>
+        <p>Scan only sites you own or have permission to test.</p>
+        {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+        <form method="post" action="{{ url_for('start_scan') }}" id="scan-form" novalidate>
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label for="url" class="sr-only">Website address</label>
+          <input id="url" name="url" type="text" inputmode="url" class="input" required autocomplete="off" spellcheck="false" placeholder="example.com" value="{{ url }}">
+          <button type="submit" class="btn primary">Run audit</button>
+        </form>
+        <p class="hint" id="hint" aria-live="polite">Press <kbd>/</kbd> to jump to the address field.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><span class="brand">{{ ui.logo() }}Deceptive Design Detector</span><span>An inspection aid. It does not make legal or fraud judgements.</span><a href="{{ url_for('style_guide') }}">Style guide</a></div></footer>
+
+{% include "_scan.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>{% endblock %}

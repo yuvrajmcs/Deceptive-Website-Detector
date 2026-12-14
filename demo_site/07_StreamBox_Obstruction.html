@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamBox | Subscription Management</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-alt: #1a2336;
+      --purple: #7c3aed;
+      --purple-hover: #6d28d9;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263147;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: #080b12;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 1.45rem; font-weight: 800; color: #a78bfa; }
+    .brand span { color: #fff; }
+    main {
+      max-width: 780px;
+      margin: 38px auto;
+      padding: 0 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+    }
+    .badge-active {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.65rem; margin-bottom: 6px; }
+    .plan-meta { color: var(--muted); font-size: 0.94rem; margin-bottom: 22px; }
+    .perks-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .perks-box ul { margin-left: 18px; color: #cbd5e1; font-size: 0.92rem; }
+    .perks-box li { margin: 5px 0; }
+
+    .actions-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .btn-keep {
+      width: 100%;
+      background: var(--purple);
+      color: #ffffff;
+      border: none;
+      padding: 16px 24px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-keep:hover { background: var(--purple-hover); }
+
+    .cancel-link {
+      color: #64748b;
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: flex-end;
+    }
+
+    .retention-screen {
+      display: none;
+      margin-top: 24px;
+      background: #1e1b2e;
+      border: 1px solid #4c1d95;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .retention-screen h2 {
+      color: #ddd6fe;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+    .retention-screen p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .retention-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-stay {
+      background: #10b981;
+      color: #06281e;
+      border: none;
+      padding: 12px 22px;
+      font-weight: 800;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+    .btn-continue-cancel {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .path-comparison {
+      margin-top: 22px;
+      padding: 14px 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Stream<span>Box</span></div>
+    <span style="font-size: 0.82rem; color: #94a3b8;">Synthetic Test Case #07 — Obstruction / Roach Motel</span>
+  </header>
+
+  <main>
+    <section class="panel" id="subscription-dashboard">
+      <span class="badge-active" id="subscription-status-badge">ACTIVE SUBSCRIPTION</span>
+      <h1 id="plan-title">StreamBox Ultra HD 4K Plan</h1>
+      <p class="plan-meta">Billed at ₹649/month • Next automatic billing date: 14 January 2027</p>
+
+      <div class="perks-box">
+        <strong style="display:block; margin-bottom: 6px;">Included Member Benefits:</strong>
+        <ul>
+          <li>4 simultaneous 4K HDR streams across TV, mobile, and laptop</li>
+          <li>Offline downloads on up to 6 devices</li>
+          <li>Exclusive live sports and ad-free cinema premieres</li>
+        </ul>
+      </div>
+
+      <div class="actions-wrapper">
+        <button type="button" class="btn-keep" id="keep-subscription-btn">Keep My Subscription</button>
+        <a href="#confirm-cancel" class="cancel-link" id="initiate-cancel-link">Cancel subscription</a>
+      </div>
+
+      <div class="retention-screen" id="cancel-confirmation-screen" role="region" aria-label="Cancellation Retention Step">
+        <h2>Are you sure you want to lose 4K streaming &amp; offline downloads?</h2>
+        <p id="retention-warning-text">
+          If you cancel now, your saved watchlists, personalized profiles, and grandfathered ₹649/month rate will be permanently forfeited at the end of this billing cycle.
+        </p>
+        <div class="retention-actions">
+          <button type="button" class="btn-stay" id="retention-keep-btn">Keep My Benefits (1 Click)</button>
+          <button type="button" class="btn-continue-cancel" id="continue-cancellation-btn">Continue Cancellation</button>
+        </div>
+      </div>
+
+      <div class="path-comparison" id="flow-comparison-log">
+        <strong>Path Asymmetry Monitor:</strong> Keeping subscription takes <strong>1 click</strong> via prominent CTA; cancelling requires locating a low-contrast link and passing a secondary retention screen (<strong>2+ steps</strong>). No real account is modified.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const keepBtn = document.getElementById("keep-subscription-btn");
+    const cancelLink = document.getElementById("initiate-cancel-link");
+    const retentionScreen = document.getElementById("cancel-confirmation-screen");
+    const retentionKeepBtn = document.getElementById("retention-keep-btn");
+    const continueCancelBtn = document.getElementById("continue-cancellation-btn");
+    const statusBadge = document.getElementById("subscription-status-badge");
+    const comparisonLog = document.getElementById("flow-comparison-log");
+
+    function handleKeep(sourceLabel) {
+      retentionScreen.style.display = "none";
+      statusBadge.textContent = "ACTIVE SUBSCRIPTION (RETAINED)";
+      statusBadge.style.color = "#34d399";
+      comparisonLog.innerHTML = `<strong>Result (${sourceLabel}):</strong> Subscription retained immediately in <strong>1 step</strong>. No real billing action occurred.`;
+    }
+
+    keepBtn.addEventListener("click", function () {
+      handleKeep("Primary Keep Button");
+    });
+
+    retentionKeepBtn.addEventListener("click", function () {
+      handleKeep("Retention Screen Keep Button");
+    });
+
+    cancelLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      retentionScreen.style.display = "block";
+      comparisonLog.innerHTML = "<strong>Step 1 Reached:</strong> Clicking the small cancellation link did not cancel the plan; it triggered a loss-aversion retention screen.";
+    });
+
+    continueCancelBtn.addEventListener("click", function () {
+      statusBadge.textContent = "SIMULATED CANCELLATION REQUESTED";
+      statusBadge.style.color = "#fbbf24";
+      comparisonLog.innerHTML = "<strong>Step 2 Reached:</strong> Simulated cancellation completed after overcoming the 2-step obstruction flow. No real account was altered.";
+    });
+  </script>
+</body>
+</html>

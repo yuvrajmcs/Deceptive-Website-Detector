@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TEST PAGE: honest shop</title>
+<style>
+  body { font-family: sans-serif; max-width: 40rem; margin: 1rem auto; }
+  button { background: #234; color: #fff; font-size: 16px; padding: 12px 24px; border: 0; }
+  #cookie-banner { border: 2px solid #333; padding: 1rem; margin-bottom: 1rem; }
+</style></head>
+<body>
+<p><strong>Local test page with a fair design. Not a real shop.</strong></p>
+
+<div id="cookie-banner">
+  <p>We use optional cookies only if you agree.</p>
+  <div class="cookie-actions">
+    <button id="accept">Accept All</button>
+    <button id="reject">Reject All</button>
+  </div>
+</div>
+
+<h1>Plain Headphones - $40</h1>
+<p>Total price $40, delivery included. No booking fee or hidden charges.</p>
+<p><label><input type="checkbox" id="news"> Send me the monthly newsletter</label></p>
+<p><a href="about.html">About this test shop</a></p>
+
+<script>
+  function close(allowed) {
+    localStorage.setItem("consent", JSON.stringify({ analytics: allowed, marketing: allowed }));
+    document.getElementById("cookie-banner").hidden = true;
+  }
+  document.getElementById("accept").onclick = () => close(true);
+  document.getElementById("reject").onclick = () => close(false);
+</script>
+</body>
+</html>

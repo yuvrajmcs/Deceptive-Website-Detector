@@ -1,0 +1,42 @@
+{% extends "shell.html" %}
+{% import "_ui.html" as ui %}
+{% block title %}Audit history{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div><h1>Audit history</h1><p>Reports saved on this computer, newest first.</p></div>
+  <a class="btn primary" href="{{ url_for('dashboard') }}#start">{{ ui.icon("plus") }}New audit</a>
+</header>
+
+<section class="stats">
+  {{ ui.stat(totals.audits, "Saved audits", "history", "blue") }}
+  {{ ui.stat(totals.indicators, "Indicators found", "alert", "peach", audits | map(attribute="indicators") | list | reverse | list) }}
+  {{ ui.stat(totals.differences, "Behaviour differences", "layers", "pink", audits | map(attribute="differences") | list | reverse | list) }}
+</section>
+
+<section class="card">
+  {% if audits %}
+  <div class="card-head">
+    <h2>Reports</h2>
+    <input type="search" class="input" id="history-search" placeholder="Filter by address" aria-label="Filter by address">
+  </div>
+  <div class="scroll">
+    <table class="history">
+      <tr><th>Address</th><th>Scanned (UTC)</th><th>Indicators</th><th>Status / Discrepancies</th></tr>
+      {% for a in audits %}
+      <tr data-url="{{ a.url | lower }}">
+        <td><a href="{{ url_for('show_report', report_id=a.id) }}">{{ a.url }}</a></td>
+        <td class="nums">{{ (a.when or "")[:16] | replace("T", " ") }}</td>
+        <td class="nums">{{ "—" if a.scan_status == "failed" else a.indicators }}</td>
+        <td>{% if a.scan_status == "failed" %}{{ ui.badge("scan_failed", "Scan failed") }}{% elif a.differences %}{{ ui.badge("verified_discrepancy", a.differences ~ " observed") }}{% elif a.scan_status == "completed_with_warnings" %}{{ ui.badge("inconclusive", "Warnings") }}{% else %}<span class="muted">None</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <p class="muted pad" id="history-empty" hidden>No saved audit matches that address.</p>
+  {% else %}
+  {% call ui.empty("No audits yet", "Run an audit and its report will be listed here.") %}
+    <a class="btn primary" href="{{ url_for('dashboard') }}#start">Run your first audit</a>
+  {% endcall %}
+  {% endif %}
+</section>
+{% endblock %}

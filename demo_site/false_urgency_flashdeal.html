@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashDeal | PulsePro Wireless Headphones — Limited-Time Offer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --green: #15803d;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #fb923c;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .test-badge {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Top Red Urgency Banner */
+    .top-urgency-strip {
+      background: var(--red);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    main {
+      max-width: 1060px;
+      margin: 34px auto;
+      padding: 0 20px;
+    }
+
+    /* Main Product Showcase */
+    .hero-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .product-visual {
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .visual-caption {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .category-tag {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .short-desc {
+      font-size: 0.98rem;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    /* Pricing Block */
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .discounted-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .original-price {
+      font-size: 1.15rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .discount-pill {
+      background: #dcfce7;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Deceptive Pattern: False Urgency Box & Countdown Timer */
+    .urgency-card {
+      background: var(--red-bg);
+      border: 2px solid var(--red-border);
+      border-left: 6px solid var(--red);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .urgency-headline {
+      color: var(--red-dark);
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .timer-display-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-clock {
+      background: var(--red);
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.65rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+
+    .urgency-subnote {
+      font-size: 0.86rem;
+      color: var(--red-dark);
+      font-weight: 600;
+    }
+
+    /* CTA Button */
+    .btn-claim {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 16px 24px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-claim:hover {
+      background: var(--accent-hover);
+    }
+
+    .confirmation-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Product Details Section */
+    .details-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 36px;
+    }
+
+    .details-section h2 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .spec-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    .spec-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    footer {
+      max-width: 1060px;
+      margin: 24px auto 36px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#top" class="logo" id="brand-logo">Flash<span>Deal</span></a>
+    <nav aria-label="Primary Navigation">
+      <a href="#product-showcase">Deals</a>
+      <a href="#product-details">Specifications</a>
+      <span class="test-badge">Synthetic Test Case #03 — False Urgency</span>
+    </nav>
+  </header>
+
+  <div class="top-urgency-strip" id="top-urgency-banner" role="alert">
+    FLASH SALE ALERT: 50% OFF PulsePro Wireless Headphones — Limited-Time Pricing Ends When Timer Hits 00:00!
+  </div>
+
+  <main id="top">
+    <section class="hero-grid" id="product-showcase">
+      <!-- Self-Contained Inline SVG Product Illustration -->
+      <div class="product-visual">
+        <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="PulsePro Wireless Headphones illustration">
+          <!-- Headband -->
+          <path d="M45 120 C45 55, 175 55, 175 120" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" />
+          <path d="M55 115 C55 64, 165 64, 165 115" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round" />
+          <!-- Left Earcup -->
+          <rect x="28" y="106" width="32" height="68" rx="14" fill="#334155" stroke="#cbd5e1" stroke-width="3" />
+          <rect x="56" y="112" width="12" height="56" rx="6" fill="#0f172a" />
+          <!-- Right Earcup -->
+          <rect x="160" y="106" width="32" height="68" rx="14" fill="#334155" stroke="#cbd5e1" stroke-width="3" />
+          <rect x="152" y="112" width="12" height="56" rx="6" fill="#0f172a" />
+          <!-- Accent Rings -->
+          <circle cx="44" cy="140" r="8" fill="#fb923c" />
+          <circle cx="176" cy="140" r="8" fill="#fb923c" />
+        </svg>
+        <p class="visual-caption">PulsePro ANC Studio Edition • Matte Carbon Finish</p>
+      </div>
+
+      <!-- Product Offer & False Urgency Controls -->
+      <div>
+        <span class="category-tag">Daily Lightning Deal • Audio</span>
+        <h1 id="product-name">PulsePro Wireless Headphones</h1>
+        <p class="short-desc" id="product-description">
+          Over-ear active noise-cancelling wireless headphones featuring 40mm custom titanium drivers, 45-hour battery life, and ultra-low-latency Bluetooth 5.3 connectivity.
+        </p>
+
+        <div class="price-block">
+          <span class="discounted-price" id="discounted-price">₹1,999</span>
+          <span class="original-price" id="original-price">₹3,999</span>
+          <span class="discount-pill" id="discount-badge">SAVE ₹2,000 (50% OFF)</span>
+        </div>
+
+        <!-- Deceptive Pattern: Artificial Countdown Timer -->
+        <div class="urgency-card" id="urgency-timer-box" role="region" aria-label="Limited Time Countdown">
+          <span class="urgency-headline" id="urgency-message">HURRY! This offer expires in:</span>
+          <div class="timer-display-row">
+            <span class="countdown-clock" id="countdown-timer" aria-live="off">10:00</span>
+            <span class="urgency-subnote" id="urgency-subnote">Price automatically reverts to ₹3,999 once countdown finishes.</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-claim" id="claim-offer-btn">Claim This Offer</button>
+
+        <div class="confirmation-banner" id="offer-confirmation-message" role="status" aria-live="polite">
+          <strong>Demo Offer Claimed:</strong> Promotional price of ₹1,999 for "PulsePro Wireless Headphones" has been reserved in this simulation. No personal data was collected, and no order or payment was processed.
+        </div>
+      </div>
+    </section>
+
+    <section class="details-section" id="product-details">
+      <h2>Product Details &amp; Technical Specifications</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>Active Noise Cancellation</strong>
+          Hybrid dual-mic ANC reduces ambient commute and office noise by up to 38 dB.
+        </div>
+        <div class="spec-item">
+          <strong>45-Hour Battery Endurance</strong>
+          Full week of wireless listening plus 5-hour playback from a 10-minute USB-C fast charge.
+        </div>
+        <div class="spec-item">
+          <strong>40mm Titanium Drivers</strong>
+          Balanced acoustic tuning with deep sub-bass and crisp vocal clarity.
+        </div>
+        <div class="spec-item">
+          <strong>Multipoint Wireless Pairing</strong>
+          Connect simultaneously to laptop and smartphone with seamless audio switching.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="academic-disclaimer">
+    Academic Demonstration Notice: FlashDeal is a synthetic test page created for automated deceptive-design detection research. The 10:00 countdown timer resets automatically upon reaching 00:00 and on every page refresh.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // FALSE URGENCY SIMULATION TIMER
+    // Deliberately uses volatile in-memory state (no localStorage, no cookies,
+    // no sessionStorage, and no backend timestamp) so that:
+    //   1. Every page load starts cleanly at 10:00 (600 seconds).
+    //   2. Reaching 00:00 immediately resets the timer back to 10:00.
+    // =========================================================================
+    const INITIAL_DURATION_SECONDS = 10 * 60; // 10 minutes = 600 seconds
+    let remainingSeconds = INITIAL_DURATION_SECONDS;
+
+    const timerDisplayEl = document.getElementById("countdown-timer");
+    const claimOfferBtn = document.getElementById("claim-offer-btn");
+    const confirmationBannerEl = document.getElementById("offer-confirmation-message");
+
+    // Formats total seconds into zero-padded MM:SS string (e.g., "10:00", "09:59")
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      const paddedMinutes = String(minutes).padStart(2, "0");
+      const paddedSeconds = String(seconds).padStart(2, "0");
+      return `${paddedMinutes}:${paddedSeconds}`;
+    }
+
+    // Updates the DOM countdown element every 1,000 ms
+    function tickCountdown() {
+      if (remainingSeconds <= 0) {
+        // Synthetic reset: restarts at 10:00 instead of expiring the offer
+        remainingSeconds = INITIAL_DURATION_SECONDS;
+      } else {
+        remainingSeconds -= 1;
+      }
+      timerDisplayEl.textContent = formatTime(remainingSeconds);
+    }
+
+    // Render initial 10:00 state immediately on load and start 1-second interval
+    timerDisplayEl.textContent = formatTime(remainingSeconds);
+    setInterval(tickCountdown, 1000);
+
+    // Simulated CTA handler: displays confirmation locally without navigation or data capture
+    claimOfferBtn.addEventListener("click", function () {
+      confirmationBannerEl.style.display = "block";
+      claimOfferBtn.textContent = "Offer Claimed (Demo Simulation)";
+    });
+  </script>
+</body>
+</html>

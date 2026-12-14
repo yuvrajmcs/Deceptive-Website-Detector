@@ -1,0 +1,39 @@
+{% import "_ui.html" as ui %}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Deceptive Design Detector{% endblock %}</title>
+  {# Set the saved theme before anything paints. #}
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch {}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#content">Skip to content</a>
+{% block body %}{% endblock %}
+
+{# Command palette (Ctrl or Cmd + K) #}
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="palette-input">{{ ui.icon("search") }}<input id="palette-input" type="text" placeholder="Search pages and actions" aria-label="Search pages and actions" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list"><kbd>Esc</kbd></div>
+  <ul id="palette-list" role="listbox">
+    <li role="option" data-href="{{ url_for('dashboard') }}">{{ ui.icon("home") }}Dashboard</li>
+    <li role="option" data-href="{{ url_for('index') }}">{{ ui.icon("shield") }}Home</li>
+    <li role="option" data-href="{{ url_for('dashboard') }}#start">{{ ui.icon("plus") }}New audit</li>
+    <li role="option" data-href="{{ url_for('index') }}#live">{{ ui.icon("globe") }}Live demo</li>
+    <li role="option" data-href="{{ url_for('show_history') }}">{{ ui.icon("history") }}Audit history</li>
+    <li role="option" data-href="{{ url_for('style_guide') }}">{{ ui.icon("grid") }}Style guide</li>
+    <li role="option" data-action="theme">{{ ui.icon("moon") }}Switch light or dark theme</li>
+    {% if demo_base %}{% for file, label in [("deceptive.html", "deceptive shop"), ("honest.html", "fair shop"), ("borderline.html", "borderline event")] %}
+    <li role="option" data-href="{{ url_for('dashboard') }}?sample={{ file }}#start">{{ ui.icon("search") }}Audit the sample {{ label }}</li>
+    {% endfor %}{% endif %}
+  </ul>
+  <p class="palette-empty" hidden>Nothing matches that.</p>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

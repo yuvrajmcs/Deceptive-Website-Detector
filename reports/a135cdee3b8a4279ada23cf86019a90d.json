@@ -1,0 +1,123 @@
+{
+  "id": "a135cdee3b8a4279ada23cf86019a90d",
+  "url": "http://127.0.0.1:5000/demo/07_streambox_obstruction.html",
+  "final_url": "http://127.0.0.1:5000/demo/07_streambox_obstruction.html",
+  "title": "StreamBox | Subscription Management",
+  "scanned_at": "2026-12-14T12:32:28+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "1 potential indicator(s) flagged; behaviour checks recorded 0 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 1 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 1,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 1
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "obstruction",
+      "status": "potential",
+      "evidence": "Cancellation requires extra step: \"Cancel subscription\" leads to hidden \"Continue Cancellation\" retention flow",
+      "explanation": "Cancelling is routed through an extra hidden confirmation step rather than completing directly.",
+      "confidence": 0.65,
+      "selector": "#initiate-cancel-link",
+      "kind": "cancel_obstruction",
+      "id": "F1",
+      "title": "Obstruction",
+      "box": {
+        "x": 872,
+        "y": 517,
+        "width": 107,
+        "height": 19
+      },
+      "verification": {
+        "pattern": "obstruction",
+        "finding_id": "F1",
+        "expected_action": "No supported test",
+        "observed_outcome": "Testing an offline or account-only process is not safe or possible",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 1,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 3,
+    "links": 1,
+    "inputs": 0,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [
+      "Keep My Subscription"
+    ],
+    "links": [
+      "Cancel subscription"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

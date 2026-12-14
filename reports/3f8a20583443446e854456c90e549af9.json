@@ -1,0 +1,191 @@
+{
+  "id": "3f8a20583443446e854456c90e549af9",
+  "url": "https://www.justfab.com/",
+  "final_url": "https://www.justfab.com/",
+  "title": "JustFab",
+  "scanned_at": "2026-12-13T07:27:21+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "0 potential indicator(s) flagged; behaviour checks recorded 0 verified discrepancy/discrepancies, 0 with no discrepancy observed, 1 inconclusive, and 0 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 1,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [
+    {
+      "pattern": "preselection",
+      "finding_id": null,
+      "expected_action": "\"Reject All\" should leave optional cookie categories disabled",
+      "observed_outcome": "The button was not available on a fresh load",
+      "status": "inconclusive",
+      "evidence": "",
+      "kind": "consent_rejection",
+      "title": "Preselection"
+    }
+  ],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "inconclusive"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 49,
+    "links": 158,
+    "inputs": 7,
+    "forms": 2
+  },
+  "extracted": {
+    "buttons": [
+      "Close",
+      "United States",
+      "Search",
+      "Sign In / Register",
+      "Boot Shop",
+      "Shoes",
+      "Clothing",
+      "Bags & Accessories",
+      "Clearance",
+      "Brands",
+      "New",
+      "Best Sellers",
+      "Boots",
+      "Sneakers",
+      "Previous products",
+      "Next products",
+      "Previous products",
+      "Next products",
+      "Enable Accessibility Options",
+      "JOIN",
+      "Close offer modal",
+      "Cookies Settings",
+      "Reject All",
+      "Accept All Cookies",
+      "Close"
+    ],
+    "links": [
+      "Shop All",
+      "Gift Giving Season BOGO 50% Off - Shop Now!",
+      "Women",
+      "Men",
+      "Kids",
+      "Cart",
+      "New",
+      "Best Sellers",
+      "Gift Guide NEW",
+      "Bundles",
+      "Gift Giving Season BOGO 50% Off *Become a VIP to Unlock Up to 75% Off Shop Now",
+      "Winter, Covered",
+      "Winter Shop",
+      "Shoes",
+      "Boots",
+      "Clothing",
+      "Bags & Accessories",
+      "Your Plus-One, In Boots",
+      "Shop Boots",
+      "Cozy Shop",
+      "Party Shop",
+      "Elevated Basics",
+      "GET STARTED",
+      "How It Works",
+      "Blog",
+      "Meet JustFab",
+      "Accessibility",
+      "Privacy Policy",
+      "Terms of Service",
+      "CA Transparency Act",
+      "Help & Contact",
+      "Contact Us",
+      "Shipping & Returns",
+      "FAQs",
+      "App Store",
+      "Google Play",
+      "Facebook",
+      "Instagram",
+      "TikTok"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://monorail-edge.shopifysvc.com/v1/produce",
+    "POST https://openapi.engageplus.tsostech.com/openapi/sessions",
+    "POST https://shop.justfab.com/api/2026-07/graphql.json",
+    "POST https://shop.justfab.com/api/2026-07/graphql.json",
+    "POST https://shop.justfab.com/api/2026-07/graphql.json",
+    "POST https://www.google.com/rmkt/collect/868090658/?random=1797146838601&cv=11&fst=1797146838601&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91v9108122415za208zd9108122415xecxf1&gcd=13l3l3l3l1",
+    "POST https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=1&auid=569493030.1797146839&dt=JustFab&tid=AW-868090658&en=page_view&dl=https%3A%2F%2Fwww.justfab.com%2F&scrsrc=www.googletagmanager.com&rnd=3014356",
+    "POST https://ad.doubleclick.net/ccm/s/collect?auid=569493030.1797146839&gtm=45be6c91v9108122415za208zd9108122415xecxf1&fmt=8",
+    "POST https://hits.getelevar.com/base/browser/bulk?signature=WTA5UkRmU1BxS1FqZXhRRHNMNG1tMW5RZ0hLVW84MEM6QjRGTEdHUEJHNDExN3VsbHBoNTNOOmRsX3VzZXJfZGF0YQ%3D%3D&shop=iwga5a-v1.myshopify.com",
+    "POST https://www.google.com/rmkt/collect/868090658/?random=1797146839178&cv=11&fst=1797146839178&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91v9108122415za208zd9108122415xecxf1&gcd=13l3l3l3l1",
+    "POST https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=0&auid=569493030.1797146839&dt=JustFab&tid=AW-868090658&en=page_view&dl=https%3A%2F%2Fwww.justfab.com%2F&scrsrc=www.googletagmanager.com&rnd=3014356",
+    "POST https://shop.justfab.com/api/2026-07/graphql.json",
+    "POST https://shop.justfab.com/api/2026-07/graphql.json",
+    "POST https://shop.justfab.com/api/2026-07/graphql.json",
+    "POST https://api2.amplitude.com/2/httpapi",
+    "POST https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=0&ae=g&auid=569493030.1797146839&dt=JustFab&en=page_view&dl=https%3A%2F%2Fwww.justfab.com%2F&scrsrc=www.googletagmanager.com&rnd=301435624.179714683",
+    "POST https://www.google.com/rmkt/collect/929096360/?random=1797146840392&cv=11&fst=1797146840392&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91v9216734613za20ozb9229457350zd9229457350xecxf1&gc",
+    "POST https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=0&auid=569493030.1797146839&dt=JustFab&tid=AW-929096360&en=page_view&dl=https%3A%2F%2Fwww.justfab.com%2F&scrsrc=www.googletagmanager.com&rnd=301435",
+    "POST https://www.google.com/rmkt/collect/18555199833/?random=1797146840663&cv=11&fst=1797146840663&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c91v9326571123za20ozb9229457350zd9229457350xecxf1&",
+    "POST https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=0&auid=569493030.1797146839&dt=JustFab&tid=AW-18555199833&en=page_view&dl=https%3A%2F%2Fwww.justfab.com%2F&scrsrc=www.googletagmanager.com&rnd=3014"
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

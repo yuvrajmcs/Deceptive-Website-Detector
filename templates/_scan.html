@@ -1,0 +1,21 @@
+{% import "_ui.html" as ui %}
+{# Shown while a scan runs.  Every log line comes from the server's progress. #}
+<dialog class="scanning" id="scanning" aria-labelledby="scan-title">
+  <div class="scan-head">
+    <div class="scan-mascot"><i></i>{{ ui.mascot() }}</div>
+    <div class="grow"><h2 id="scan-title">Audit in progress</h2><p class="scan-url" id="scan-url"></p></div>
+    <span class="elapsed nums" id="elapsed">0s</span>
+  </div>
+  <p class="status" id="status" role="status">Opening the page</p>
+  <div class="bar"><i id="bar"></i></div>
+  <ol class="scan-steps" id="steps"><li data-step="open">Load</li><li data-step="detect">Inspect</li><li data-step="verify">Test</li><li data-step="report">Report</li></ol>
+  <ul class="flags" aria-label="Patterns flagged so far">
+    {% for key, name, text in ui.PATTERNS %}<li data-flag="{{ key }}">{{ ui.icon(key) }}{{ name }}</li>{% endfor %}
+  </ul>
+  <ul class="log" id="log" aria-label="Scan log"></ul>
+  <p class="alert" id="scan-error" role="alert" hidden></p>
+  <div class="row end">
+    <button type="button" class="btn ghost" id="close-scan">Hide</button>
+    <a class="btn primary" id="open-report" hidden>Open report</a>
+  </div>
+</dialog>

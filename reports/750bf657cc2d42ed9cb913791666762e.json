@@ -1,0 +1,103 @@
+{
+  "id": "750bf657cc2d42ed9cb913791666762e",
+  "url": "https://www.thredup.com/",
+  "final_url": "https://www.thredup.com/",
+  "title": null,
+  "scanned_at": "2026-12-14T12:39:46+00:00",
+  "scan_status": "failed",
+  "warning": "Destination website returned HTTP 403 Forbidden (the server refused access to this URL; this may be due to authorization, IP/region rules, or automated-access filtering; no bypass is attempted).",
+  "failure": {
+    "category": "destination_forbidden",
+    "source": "destination",
+    "http_status": 403,
+    "reason": "Destination website returned HTTP 403 Forbidden (the server refused access to this URL; this may be due to authorization, IP/region rules, or automated-access filtering; no bypass is attempted).",
+    "details": {
+      "url": "https://www.thredup.com/",
+      "server": "cloudflare"
+    }
+  },
+  "summary": "Scan failed before the page could be inspected (Destination website returned HTTP 403 Forbidden (the server refused access to this URL; this may be due to authorization, IP/region rules, or automated-access filtering; no bypass is attempted).). No deceptive-design rules or behaviour tests were run, so this website must NOT be considered safe or free of deceptive patterns.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [],
+    "links": [],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": false,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

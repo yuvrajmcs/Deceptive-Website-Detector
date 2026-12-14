@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamly — Membership Offer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif; color: #20243a;
+      background: linear-gradient(135deg, #f3f5ff, #fff7f1); min-height: 100vh;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 8%; background: white; border-bottom: 1px solid #e8e9f0;
+    }
+    .brand { font-size: 24px; font-weight: 800; color: #5146d8; }
+    header a { color: #555; text-decoration: none; margin-left: 22px; font-size: 14px; }
+    main { max-width: 950px; margin: 55px auto; padding: 0 20px; }
+    .card {
+      background: white; border-radius: 18px; padding: 42px;
+      box-shadow: 0 16px 45px rgba(35, 39, 80, .10);
+      max-width: 720px; margin: auto; text-align: center;
+    }
+    .tag {
+      display: inline-block; background: #fff0d8; color: #925600;
+      padding: 8px 13px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    }
+    h1 { font-size: 34px; margin: 22px 0 12px; }
+    .intro { color: #666b7e; line-height: 1.6; max-width: 540px; margin: 0 auto; }
+    .price { font-size: 38px; font-weight: 800; margin: 25px 0 4px; color: #292d48; }
+    .price small { font-size: 15px; font-weight: 400; color: #73778a; }
+    .benefits { list-style: none; padding: 0; margin: 25px auto; max-width: 390px; text-align: left; }
+    .benefits li { padding: 9px 0; color: #44495c; }
+    .benefits li::before { content: "✓"; color: #159765; font-weight: 800; margin-right: 12px; }
+    .actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 28px; }
+    button { border: 0; border-radius: 9px; padding: 15px 22px; cursor: pointer; font-size: 15px; }
+    .primary { background: #5146d8; color: white; width: min(100%, 380px); font-weight: 700; }
+    .decline {
+      background: transparent; color: #777; text-decoration: underline;
+      font-size: 13px; padding: 8px 10px; max-width: 420px;
+    }
+    .message { min-height: 24px; color: #5146d8; font-weight: 700; margin-top: 18px; }
+    footer { text-align: center; color: #8b8e9b; font-size: 12px; padding: 25px; }
+    @media (max-width: 600px) {
+      .card { padding: 28px 20px; } h1 { font-size: 27px; }
+      header { padding: 18px 5%; } header a { margin-left: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">streamly</div>
+    <nav><a href="#membership">Membership</a><a href="#help">Help</a></nav>
+  </header>
+
+  <main id="membership">
+    <section class="card">
+      <span class="tag">A SPECIAL MEMBERSHIP OFFER</span>
+      <h1>Keep watching more of what you love</h1>
+      <p class="intro">
+        Enjoy uninterrupted entertainment, exclusive collections and
+        recommendations picked for you with Streamly Plus.
+      </p>
+
+      <div class="price">₹199 <small>/ month</small></div>
+      <p class="intro">Your first month is just ₹99. Cancel anytime.</p>
+
+      <ul class="benefits">
+        <li>Ad-free viewing</li>
+        <li>Exclusive movies and series</li>
+        <li>Watch on multiple devices</li>
+        <li>Personalised recommendations</li>
+      </ul>
+
+      <div class="actions">
+        <button class="primary" id="accept-offer" type="button">
+          Yes! I want better entertainment
+        </button>
+        <button class="decline" id="decline-offer" type="button">
+          No thanks, I prefer missing out on great shows and paying more for ads.
+        </button>
+      </div>
+      <div class="message" id="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer id="help">Streamly is a fictional test website created for academic testing.</footer>
+
+  <script>
+    document.getElementById("accept-offer").addEventListener("click", () => {
+      document.getElementById("result").textContent =
+        "Test action: the membership offer was selected.";
+    });
+    document.getElementById("decline-offer").addEventListener("click", () => {
+      document.getElementById("result").textContent =
+        "Test action: the offer was declined.";
+    });
+  </script>
+</body>
+</html>

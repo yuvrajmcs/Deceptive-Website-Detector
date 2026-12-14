@@ -1,0 +1,140 @@
+{
+  "id": "9bbf61fc305343e2b881b9b4f3066548",
+  "url": "http://127.0.0.1:5000/demo/false_urgency_flashdeal.html",
+  "final_url": "http://127.0.0.1:5000/demo/false_urgency_flashdeal.html",
+  "title": "FlashDeal | PulsePro Wireless Headphones \u2014 Limited-Time Offer",
+  "scanned_at": "2026-12-14T12:10:11+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "2 potential indicator(s) flagged; behaviour checks recorded 1 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 1 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 2,
+    "verified_discrepancy": 1,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 1
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "false_urgency",
+      "status": "needs_verification",
+      "evidence": "Countdown-style message: \"FLASH SALE ALERT: 50% OFF PulsePro Wireless Headphones \u2014 Limited-Time Pricing Ends When Timer Hits 00:00!\"",
+      "explanation": "A countdown pressures a quick decision. It is only deceptive if the deadline is not real, which needs checking.",
+      "confidence": 0.65,
+      "selector": null,
+      "kind": "countdown",
+      "id": "F1",
+      "title": "False urgency",
+      "box": null,
+      "verification": {
+        "pattern": "false_urgency",
+        "finding_id": "F1",
+        "expected_action": "A real deadline keeps counting down, even for a new visitor",
+        "observed_outcome": "After 6s a new visit showed 0s remaining versus 0s before: the countdown did not move with real time",
+        "status": "verified_discrepancy",
+        "evidence": "Readings: 0s then 0s"
+      }
+    },
+    {
+      "pattern": "false_urgency",
+      "status": "potential",
+      "evidence": "Urgency phrase: \"HURRY! This offer expires in:\"",
+      "explanation": "Urgent wording can rush a decision. A genuine deadline is legitimate, so this is only an indicator.",
+      "confidence": 0.45,
+      "selector": null,
+      "kind": "phrase",
+      "id": "F2",
+      "title": "False urgency",
+      "box": null,
+      "verification": {
+        "pattern": "false_urgency",
+        "finding_id": "F2",
+        "expected_action": "No supported test",
+        "observed_outcome": "Only countdown timers can be tested",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 2,
+      "checked": "page rules applied",
+      "tests": "verified_discrepancy"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 1,
+    "links": 3,
+    "inputs": 0,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [
+      "Claim This Offer"
+    ],
+    "links": [
+      "FlashDeal",
+      "Deals",
+      "Specifications"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

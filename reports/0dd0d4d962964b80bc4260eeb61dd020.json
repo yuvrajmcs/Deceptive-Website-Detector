@@ -1,0 +1,123 @@
+{
+  "id": "0dd0d4d962964b80bc4260eeb61dd020",
+  "url": "https://www.youtube.com/",
+  "final_url": "https://www.youtube.com/",
+  "title": "YouTube",
+  "scanned_at": "2026-12-12T11:34:35+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "1 potential indicator(s) found on this page; 0 test(s) observed behaviour that differed from what the interface led a user to expect. Review the evidence below before drawing any conclusion.",
+  "findings": [
+    {
+      "pattern": "preselection",
+      "status": "potential",
+      "evidence": "checkbox \"Include playlist\" is selected by default",
+      "explanation": "The option is selected by default. From its label it is unclear whether it is optional.",
+      "confidence": 0.45,
+      "selector": "body:nth-of-type(1) > ytd-app:nth-of-type(1) > div:nth-of-type(1) > ytd-page-manager:nth-of-type(1) > ytd-watch-flexy:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > ytd-player:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(19) > div:nth-of-type(1) > label:nth-of-type(1) > input:nth-of-type(1)",
+      "kind": "unclear",
+      "id": "F1",
+      "title": "Preselection",
+      "box": null,
+      "verification": {
+        "pattern": "preselection",
+        "finding_id": "F1",
+        "expected_action": "An optional choice should not be selected before the user acts",
+        "observed_outcome": "The control could not be found again",
+        "status": "inconclusive",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 1,
+      "checked": "page rules applied",
+      "tests": "inconclusive"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 52,
+    "links": 4,
+    "inputs": 1,
+    "forms": 1
+  },
+  "extracted": {
+    "buttons": [
+      "Guide",
+      "Skip navigation",
+      "Search",
+      "Search with your voice",
+      "Settings"
+    ],
+    "links": [
+      "Sign in"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://www.youtube.com/youtubei/v1/guide?prettyPrint=false",
+    "POST https://www.youtube.com/youtubei/v1/log_event?alt=json",
+    "POST https://www.youtube.com/youtubei/v1/feedback?prettyPrint=false",
+    "POST https://www.youtube.com/youtubei/v1/log_event?alt=json",
+    "POST https://www.youtube.com/youtubei/v1/log_event?alt=json",
+    "POST https://www.youtube.com/youtubei/v1/att/log?prettyPrint=false",
+    "POST https://www.youtube.com/youtubei/v1/att/log?prettyPrint=false",
+    "POST https://www.youtube.com/youtubei/v1/att/log?prettyPrint=false",
+    "POST https://www.youtube.com/youtubei/v1/att/log?prettyPrint=false"
+  ],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

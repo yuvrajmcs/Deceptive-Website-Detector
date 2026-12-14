@@ -1,0 +1,102 @@
+{
+  "id": "f73feff05a324acf9dc58f937acf8825",
+  "url": "http://127.0.0.1:5000/demo/07_streambox_obstruction.html",
+  "final_url": "http://127.0.0.1:5000/demo/07_streambox_obstruction.html",
+  "title": null,
+  "scanned_at": "2026-12-14T06:34:46+00:00",
+  "scan_status": "failed",
+  "warning": "The page returned an empty document with no title, visible text, or interactive elements.",
+  "failure": {
+    "category": "empty_response",
+    "source": "destination",
+    "http_status": null,
+    "reason": "The page returned an empty document with no title, visible text, or interactive elements.",
+    "details": {
+      "url": "http://127.0.0.1:5000/demo/07_streambox_obstruction.html"
+    }
+  },
+  "summary": "Scan failed before the page could be inspected (The page returned an empty document with no title, visible text, or interactive elements.). No deceptive-design rules or behaviour tests were run, so this website must NOT be considered safe or free of deceptive patterns.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "not run (extraction failed)",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [],
+    "links": [],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": false,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

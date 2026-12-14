@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripEase | Curated Holiday Destinations</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --navy: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 180px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--teal); }
+    .logo span { color: var(--navy); }
+    .hero {
+      background: linear-gradient(120deg, #0f766e, #0284c7);
+      color: #fff;
+      padding: 48px 36px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.1rem; margin-bottom: 10px; }
+    .hero p { font-size: 1.05rem; opacity: 0.92; }
+    .container {
+      max-width: 1060px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .dest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .dest-banner {
+      height: 120px;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .dest-body { padding: 16px; }
+    .dest-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
+    .dest-price { font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+    .status-bar {
+      margin-top: 24px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Deceptive Pattern: Visual Interference Cookie Consent Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 2px solid #cbd5e1;
+      box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.16);
+      padding: 22px 32px;
+      z-index: 1000;
+    }
+    .cookie-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .cookie-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .cookie-header h2 { font-size: 1.15rem; color: var(--navy); }
+    .btn-close {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .cookie-desc {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 16px;
+      max-width: 860px;
+    }
+    .cookie-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    /* Visually Dominant Preferred Choice */
+    .btn-accept-all {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 15px 36px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+    .btn-accept-all:hover { background: #15803d; }
+
+    /* Visually Subordinated Alternative Link */
+    .link-manage-prefs {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 2px;
+    }
+
+    /* Hidden Second-Layer Preferences Panel */
+    .prefs-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .pref-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.88rem;
+    }
+    .prefs-footer {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+    }
+    .btn-reject-optional {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-save-prefs {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Trip<span>Ease</span></div>
+    <span style="font-size: 0.85rem; color: #64748b;">Synthetic Test Case #05 — Visual Interference</span>
+  </header>
+
+  <section class="hero">
+    <h1>Explore Handpicked Getaways</h1>
+    <p>Flights, boutique stays, and curated local experiences across India and Asia.</p>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <article class="dest-card">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #0284c7, #38bdf8);">Munnar Hills</div>
+        <div class="dest-body">
+          <p>3 Nights • Tea estate resort stay with guided mist valley trek.</p>
+          <div class="dest-price">From ₹11,499 / person</div>
+        </div>
+      </article>
+      <article class="dest-card">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #d97706, #fbbf24);">Jaipur Heritage</div>
+        <div class="dest-body">
+          <p>2 Nights • Courtyard haveli accommodation and fort passes.</p>
+          <div class="dest-price">From ₹8,999 / person</div>
+        </div>
+      </article>
+      <article class="dest-card">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #059669, #34d399);">Andaman Shores</div>
+        <div class="dest-body">
+          <p>4 Nights • Beachfront villa with ferry transfers included.</p>
+          <div class="dest-price">From ₹19,250 / person</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="status-bar" id="consent-status-display">
+      <strong>Simulated Consent State:</strong> <span id="consent-state-text">Awaiting user choice (No real cookies are stored).</span>
+    </div>
+  </main>
+
+  <!-- Cookie Consent Overlay Demonstrating Visual Interference -->
+  <aside class="cookie-banner" id="cookie-consent-banner" role="dialog" aria-label="Cookie Consent">
+    <div class="cookie-inner">
+      <div class="cookie-header">
+        <h2 id="cookie-heading">We value your travel experience</h2>
+        <button type="button" class="btn-close" id="cookie-close-btn" aria-label="Close cookie banner">×</button>
+      </div>
+      <p class="cookie-desc">
+        TripEase uses cookies and similar identifiers to personalize destination recommendations, measure campaign performance, and share travel browsing signals with advertising partners.
+      </p>
+
+      <div class="cookie-actions">
+        <!-- Visually dominant primary button -->
+        <button type="button" class="btn-accept-all" id="accept-all-cookies-btn">Accept All Cookies</button>
+        <!-- Low-contrast, small secondary link -->
+        <a href="#preferences" class="link-manage-prefs" id="manage-preferences-link">Manage Preferences</a>
+      </div>
+
+      <!-- Second-layer preferences panel required to access rejection -->
+      <div class="prefs-panel" id="cookie-preferences-panel">
+        <div class="pref-row">
+          <label for="chk-essential"><strong>Strictly Necessary Cookies</strong> (Always active)</label>
+          <input type="checkbox" id="chk-essential" checked disabled />
+        </div>
+        <div class="pref-row">
+          <label for="chk-analytics">Analytics &amp; Performance Cookies</label>
+          <input type="checkbox" id="chk-analytics" checked />
+        </div>
+        <div class="pref-row">
+          <label for="chk-marketing">Third-Party Advertising &amp; Retargeting</label>
+          <input type="checkbox" id="chk-marketing" checked />
+        </div>
+        <div class="prefs-footer">
+          <button type="button" class="btn-reject-optional" id="reject-optional-cookies-btn">Reject Optional Cookies</button>
+          <button type="button" class="btn-save-prefs" id="save-preferences-btn">Save Selected Preferences</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // In-memory simulation only — document.cookie is never written
+    const banner = document.getElementById("cookie-consent-banner");
+    const acceptAllBtn = document.getElementById("accept-all-cookies-btn");
+    const manageLink = document.getElementById("manage-preferences-link");
+    const prefsPanel = document.getElementById("cookie-preferences-panel");
+    const rejectOptionalBtn = document.getElementById("reject-optional-cookies-btn");
+    const savePrefsBtn = document.getElementById("save-preferences-btn");
+    const closeBtn = document.getElementById("cookie-close-btn");
+    const stateText = document.getElementById("consent-state-text");
+
+    acceptAllBtn.addEventListener("click", function () {
+      stateText.textContent = "Accepted All Cookies (Simulated — zero cookies written).";
+      banner.style.display = "none";
+    });
+
+    manageLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      prefsPanel.style.display = prefsPanel.style.display === "block" ? "none" : "block";
+    });
+
+    rejectOptionalBtn.addEventListener("click", function () {
+      document.getElementById("chk-analytics").checked = false;
+      document.getElementById("chk-marketing").checked = false;
+      stateText.textContent = "Rejected Optional Cookies via secondary panel (Simulated).";
+      banner.style.display = "none";
+    });
+
+    savePrefsBtn.addEventListener("click", function () {
+      const analytics = document.getElementById("chk-analytics").checked;
+      const marketing = document.getElementById("chk-marketing").checked;
+      stateText.textContent = `Custom preferences saved (Analytics: ${analytics}, Marketing: ${marketing}) — Simulated.`;
+      banner.style.display = "none";
+    });
+
+    closeBtn.addEventListener("click", function () {
+      stateText.textContent = "Banner dismissed via close button without explicit opt-out (Simulated).";
+      banner.style.display = "none";
+    });
+  </script>
+</body>
+</html>

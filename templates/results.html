@@ -1,0 +1,237 @@
+{% extends "shell.html" %}
+{% import "_ui.html" as ui %}
+{% block title %}Audit report: {{ report.title or report.url }}{% endblock %}
+{% block content %}
+{% set is_failed = report.scan_status == "failed" %}
+{% set findings = report.findings or [] %}
+{% set other_checks = report.other_checks or [] %}
+{% set categories = report.categories or [] %}
+{% set checks = (findings | map(attribute="verification") | list) + other_checks %}
+{% set results = [("verified_discrepancy", "Verified discrepancy", "chart-4"), ("no_discrepancy_observed", "No discrepancy observed", "chart-3"), ("inconclusive", "Inconclusive", "chart-2"), ("not_tested", "Not tested", "chart-5")] %}
+{% set differs = checks | selectattr("status", "equalto", "verified_discrepancy") | list | length %}
+{% set matches = checks | selectattr("status", "equalto", "no_discrepancy_observed") | list | length %}
+{% set inconclusive_count = checks | selectattr("status", "equalto", "inconclusive") | list | length %}
+{% set not_tested_count = checks | selectattr("status", "equalto", "not_tested") | list | length %}
+{% set most = [categories | map(attribute="findings") | max, 1] | max if categories else 1 %}
+
+<header class="page-head">
+  <div>
+    <h1>{% if is_failed %}Scan could not be completed{% elif differs %}Potential indicators with verified discrepancy{% elif findings %}Potential indicators to review{% elif report.scan_status == "completed_with_warnings" %}Scan completed with warnings{% else %}No indicators matched{% endif %}</h1>
+    <p>{{ report.url }} · {{ (report.scanned_at or "")[:16] | replace("T", " ") }} UTC</p>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" id="print">{{ ui.icon("print") }}Print</button>
+    <a class="btn" href="{{ url_for('download', report_id=report.id, kind='json') }}">{{ ui.icon("download") }}Export</a>
+    <a class="btn primary" href="{{ url_for('dashboard') }}#start">{{ ui.icon("plus") }}New audit</a>
+  </div>
+</header>
+
+{% if is_failed %}
+{% set failure = report.failure or {} %}
+<p class="summary bad">{{ report.summary }}</p>
+
+<section class="card pad">
+  <header class="card-head flat">
+    <h2>Failure Diagnosis</h2>
+    {{ ui.badge("scan_failed", "Scan failed") }}
+  </header>
+  <dl class="meta">
+    <div><dt>Submitted URL</dt><dd>{{ report.url }}</dd></div>
+    <div><dt>Scan timestamp (UTC)</dt><dd>{{ (report.scanned_at or "")[:19] | replace("T", " ") }}</dd></div>
+    <div><dt>Failure source</dt><dd>{{ (failure.source or "scanner") | replace("_", " ") | capitalize }}</dd></div>
+    <div><dt>Failure category</dt><dd>{{ (failure.category or "extraction_error") | replace("_", " ") | capitalize }}</dd></div>
+    {% if failure.http_status %}<div><dt>HTTP status</dt><dd>{{ failure.http_status }}</dd></div>{% endif %}
+  </dl>
+  <p class="alert" style="margin-top: 16px;">{{ failure.reason or report.warning or "Extraction failed." }}</p>
+  <p class="muted" style="margin-top: 12px;">Because the page could not be extracted, pattern detection and behaviour verification were not performed. An inaccessible website must not be interpreted as safe or free of deceptive patterns.</p>
+</section>
+
+{% if report.proxy_events %}
+<section class="card pad">
+  <h3>Proxy &amp; network events</h3>
+  <ul class="plain">
+    {% for e in report.proxy_events %}
+    <li><code>{{ e.method or "" }} {{ e.target or e.url or "" }}</code> — {{ e.reason or e.category }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="card pad">
+  <h3>Limitations</h3>
+  <ul class="plain">{% for item in (report.limitations or []) %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+
+{% else %}
+<p class="summary {{ 'bad' if differs else ('unsure' if (findings or report.scan_status == 'completed_with_warnings') else 'clear') }}">{{ report.summary }}</p>
+{% if report.warning %}<p class="alert">{{ report.warning }}</p>{% endif %}
+
+<section class="stats five">
+  {{ ui.stat(findings | length, "Potential indicators", "alert", "peach", series.indicators) }}
+  {{ ui.stat(differs, "Verified discrepancies", "layers", "pink", series.differences) }}
+  {{ ui.stat(matches, "No discrepancy observed", "check", "mint") }}
+  {{ ui.stat(inconclusive_count, "Inconclusive", "search", "blue") }}
+  {{ ui.stat(not_tested_count, "Not tested", "shield", "violet") }}
+</section>
+
+<div class="tabs" role="tablist" aria-label="Report sections">
+  <i class="tab-ink" aria-hidden="true"></i>
+  <button type="button" role="tab" aria-selected="true" aria-controls="t-overview">Overview</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="t-findings">Findings</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="t-tests">Behaviour tests</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="t-coverage">Coverage</button>
+</div>
+
+<section id="t-overview" role="tabpanel" class="charts">
+  <figure class="card pad">
+    <figcaption>Verification status breakdown</figcaption>
+    <div class="donut-row">
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="{% for key, label, color in results %}{{ label }}: {{ checks | selectattr('status', 'equalto', key) | list | length }}. {% endfor %}">
+        <circle class="donut-track" cx="60" cy="60" r="48"/>
+        {% set total = [checks | length, 1] | max %}
+        {% set ns = namespace(start=0) %}
+        {% for key, label, color in results %}
+          {% set n = checks | selectattr("status", "equalto", key) | list | length %}
+          {% if n %}<circle class="seg" style="stroke: var(--{{ color }})" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="{{ [100 * n / total - 0.8, 0.5] | max }} 100" stroke-dashoffset="{{ -ns.start }}" data-filter="{{ key }}"><title>{{ label }}: {{ n }}</title></circle>
+          {% set ns.start = ns.start + 100 * n / total %}{% endif %}
+        {% endfor %}
+        <text x="60" y="62">{{ checks | length }}</text><text class="sub" x="60" y="78">checks</text>
+      </svg>
+      <ul class="legend">
+        {% for key, label, color in results %}
+        <li><button type="button" data-filter="{{ key }}"><i style="background: var(--{{ color }})"></i>{{ label }}<strong>{{ checks | selectattr("status", "equalto", key) | list | length }}</strong></button></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </figure>
+
+  <figure class="card pad">
+    <figcaption>Potential indicators by pattern</figcaption>
+    <ul class="bars">
+      {% for c in categories %}
+      <li><button type="button" data-only="{{ c.pattern }}" {{ '' if c.findings else 'disabled' }}>
+        <span>{{ ui.icon(c.pattern) }}{{ c.title }}</span>
+        <span class="track"><i style="width: {{ 100 * c.findings / most }}%"></i></span><strong>{{ c.findings }}</strong>
+      </button></li>
+      {% endfor %}
+    </ul>
+  </figure>
+
+  <div class="card pad wide">
+    <dl class="meta">
+      <div><dt>Page title</dt><dd>{{ report.title or "(none)" }}</dd></div>
+      <div><dt>Scan status</dt><dd>{{ report.scan_status | replace("_", " ") | capitalize }}</dd></div>
+      <div><dt>Inspected</dt><dd>{{ report.collected.buttons }} buttons, {{ report.collected.links }} links, {{ report.collected.inputs }} inputs, {{ report.collected.forms }} forms</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="t-findings" role="tabpanel" hidden>
+  {% if findings %}
+  <div class="toolbar">
+    <div class="segments" role="group" aria-label="Filter by verification status">
+      <button type="button" data-status="" aria-pressed="true">All</button>
+      {% for key, label, color in results %}<button type="button" data-status="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+    </div>
+    <input type="search" class="input" id="search" placeholder="Search evidence" aria-label="Search evidence">
+    <button type="button" class="btn ghost small" id="clear-filters" hidden>Clear filters</button>
+  </div>
+  {% endif %}
+
+  <div class="evidence {{ 'with-shot' if report.has_screenshot }}">
+    <ul class="findings">
+      {% for f in findings %}
+      <li class="finding" data-pattern="{{ f.pattern }}" data-status="{{ f.verification.status }}" data-n="{{ loop.index }}"
+          {% if f.box %}data-box="{{ f.box.x }},{{ f.box.y }},{{ f.box.width }},{{ f.box.height }}"{% endif %}>
+        <button type="button" class="card">
+          <span class="chip-icon">{{ ui.icon(f.pattern) }}</span>
+          <span class="finding-title"><strong>{{ loop.index }}. {{ f.title }}</strong><small>{{ f.evidence }}</small></span>
+          {{ ui.badge(f.verification.status) }}
+        </button>
+        <template>
+          <header><span class="chip-icon">{{ ui.icon(f.pattern) }}</span><h2 id="drawer-title">{{ f.title }}</h2></header>
+          {{ ui.badge(f.verification.status) }}
+          <dl>
+            <dt>Pattern</dt><dd>{{ f.title }}</dd>
+            <dt>Evidence</dt><dd>{{ f.evidence }}</dd>
+            <dt>Detection explanation</dt><dd>{{ f.explanation }}</dd>
+            <dt>Indicator status</dt><dd>{{ f.status | replace("_", " ") | capitalize }} (not confirmed deceptive practice by itself)</dd>
+            <dt>Confidence</dt><dd><span class="bar mini"><i style="width: {{ f.confidence * 100 }}%"></i></span> {{ f.confidence }} (heuristic score, not a probability)</dd>
+            <dt>Verification status</dt><dd>{{ f.verification.status | replace("_", " ") | capitalize }}</dd>
+            {% if f.verification.expected_action %}<dt>Expected behaviour</dt><dd>{{ f.verification.expected_action }}</dd>{% endif %}
+            <dt>Verification explanation</dt><dd>{{ f.verification.observed_outcome }}</dd>
+            {% if f.verification.evidence %}<dt>Test record</dt><dd>{{ f.verification.evidence }}</dd>{% endif %}
+            <dt>Limitations</dt><dd>Rule-based English heuristics and isolated browser checks cannot prove intent or fraud; outbound data-sending requests are blocked for safety. See Coverage for full limitations.</dd>
+          </dl>
+        </template>
+      </li>
+      {% else %}
+      <li class="card">{{ ui.empty("No indicators matched", "No indicators matched the rules. That does not show the page is free of deceptive design.") }}</li>
+      {% endfor %}
+      <li class="card" id="none-match" hidden>{{ ui.empty("No findings match", "Change the filters to see more.") }}</li>
+    </ul>
+
+    {% if report.has_screenshot %}
+    <figure class="shot card">
+      <div class="shot-frame" id="frame">
+        <div class="skeleton tall" id="shot-loading"></div>
+        <div class="shot-canvas">
+          <img id="shot" src="{{ url_for('download', report_id=report.id, kind='png') }}" alt="Screenshot of the scanned page">
+          <div id="pins"></div>
+        </div>
+      </div>
+      <figcaption id="caption">Numbered pins match the findings.</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</section>
+
+<section id="t-tests" role="tabpanel" hidden>
+  {% for c in other_checks %}
+  <article class="card pad test">
+    <header class="card-head flat"><h3>{{ "Cookie rejection" if c.kind == "consent_rejection" else c.title }}</h3>{{ ui.badge(c.status) }}</header>
+    <ol class="flow"><li><b>Promise</b>{{ c.expected_action }}</li><li><b>Action</b>{{ c.evidence or "Read the page" }}</li><li><b>Outcome</b>{{ c.observed_outcome }}</li></ol>
+    <button type="button" class="btn small" data-replay>Replay step by step</button>
+  </article>
+  {% else %}
+  <div class="card">{{ ui.empty("No separate behaviour tests", "Tests tied to a finding are shown inside that finding.") }}</div>
+  {% endfor %}
+</section>
+
+<section id="t-coverage" role="tabpanel" hidden>
+  <div class="card scroll">
+    <table>
+      <tr><th>Pattern</th><th>Indicators</th><th>Rules</th><th>Behaviour tests</th></tr>
+      {% for c in categories %}<tr><td>{{ c.title }}</td><td class="nums">{{ c.findings }}</td><td>{{ c.checked | capitalize }}</td><td>{{ c.tests | replace("_", " ") | capitalize }}</td></tr>{% endfor %}
+    </table>
+  </div>
+  {% if report.detector_errors %}
+  <div class="card pad"><h3>Detector errors</h3><ul class="plain">{% for e in report.detector_errors %}<li><code>{{ e.pattern }}</code>: {{ e.error }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  {% if report.extracted %}
+  <div class="card pad">
+    <h3>What was read from the page</h3>
+    <dl class="meta extracted">
+      <div><dt>Buttons</dt><dd>{{ report.extracted.buttons | join(" · ") or "None" }}</dd></div>
+      <div><dt>Links</dt><dd>{{ report.extracted.links | join(" · ") or "None" }}</dd></div>
+      <div><dt>Checkboxes and radio buttons</dt><dd>{% for c in report.extracted.choices %}{{ c.label }} ({{ "ticked" if c.checked else "not ticked" }}){{ " · " if not loop.last }}{% else %}None{% endfor %}</dd></div>
+    </dl>
+  </div>
+  {% endif %}
+  <div class="card pad"><h3>Limitations</h3><ul class="plain">{% for item in (report.limitations or []) %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  {% if report.blocked_requests %}
+  <div class="card pad"><h3>Write/data requests blocked while loading</h3><ul class="plain">{% for b in report.blocked_requests %}<li><code>{{ b }}</code></li>{% endfor %}</ul></div>
+  {% endif %}
+  {% if report.proxy_events %}
+  <div class="card pad"><h3>Proxy events during page load</h3><ul class="plain">{% for e in report.proxy_events %}<li><code>{{ e.method or "" }} {{ e.target or "" }}</code> — {{ e.reason or e.category }}</li>{% endfor %}</ul></div>
+  {% endif %}
+</section>
+{% endif %}
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <button type="button" class="icon-btn close" id="drawer-close" aria-label="Close details">{{ ui.icon("x") }}</button>
+  <div id="drawer-body"></div>
+  <button type="button" class="btn" id="copy">{{ ui.icon("copy") }}Copy finding</button>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/report.js') }}"></script>{% endblock %}

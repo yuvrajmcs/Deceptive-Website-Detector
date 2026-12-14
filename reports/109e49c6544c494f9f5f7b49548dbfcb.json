@@ -1,0 +1,163 @@
+{
+  "id": "109e49c6544c494f9f5f7b49548dbfcb",
+  "url": "https://www.greenfingers.com/",
+  "final_url": "https://www.greenfingers.com/",
+  "title": "Greenfingers",
+  "scanned_at": "2026-12-13T07:30:12+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "No indicators were found by the rules used. This does not show that the website is free of deceptive design.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 79,
+    "links": 250,
+    "inputs": 0,
+    "forms": 4
+  },
+  "extracted": {
+    "buttons": [
+      "Search our site",
+      "View slide 1",
+      "View slide 2",
+      "View slide 3",
+      "SOLD OUT",
+      "SOLD OUT",
+      "SOLD OUT",
+      "SOLD OUT",
+      "Slide left",
+      "Slide right",
+      "SOLD OUT",
+      "SOLD OUT",
+      "SOLD OUT",
+      "SOLD OUT",
+      "SOLD OUT",
+      "SOLD OUT",
+      "Subscribe"
+    ],
+    "links": [
+      "SKIP TO CONTENT",
+      "Free delivery over \u00a375 \u2013 exclusions apply",
+      "Go to home page",
+      "GARDEN FURNITURE",
+      "STORAGE & STRUCTURES",
+      "POTS & PLANTERS",
+      "GARDEN DECOR",
+      "PRACTICAL GARDENING",
+      "GARDEN TOOLS",
+      "OFFERS",
+      "SHOP LAWN EDGING",
+      "SHOP BIN STORES",
+      "EXPLORE GARDEN FURNITURE",
+      "Morcott Triple Wheelie Bin Store - Light Green",
+      "Morcott Triple Wheelie Bin Store - Light Green",
+      "Morcott Triple Wheelie Bin Store - Light Green",
+      "Morcott Triple Wheelie Bin Store - Rustic Brown",
+      "Morcott Triple Wheelie Bin Store - Rustic Brown",
+      "Morcott Triple Wheelie Bin Store - Rustic Brown",
+      "Morcott Single Wheelie Bin Store - Rustic Brown",
+      "Morcott Single Wheelie Bin Store - Rustic Brown",
+      "Morcott Single Wheelie Bin Store - Rustic Brown",
+      "Morcott Single Wheelie Bin with Recycling Store - Light Green",
+      "Morcott Single Wheelie Bin with Recycling Store - Light Green",
+      "Morcott Single Wheelie Bin with Recycling Store - Light Green",
+      "Boot Racks & Door Mats",
+      "Bird Tables",
+      "Log Stores",
+      "5m Everedge Classic Lawn Edging",
+      "5m Everedge Classic Lawn Edging"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "POST https://www.greenfingers.com/api/collect",
+    "POST https://otlp-http-production.shopifysvc.com/v1/logs",
+    "POST https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "POST https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "POST https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "POST https://otlp-http-production.shopifysvc.com/v1/metrics",
+    "POST https://otlp-http-production.shopifysvc.com/v1/logs",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/api/collect",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch",
+    "POST https://www.greenfingers.com/.well-known/shopify/monorail/unstable/produce_batch"
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

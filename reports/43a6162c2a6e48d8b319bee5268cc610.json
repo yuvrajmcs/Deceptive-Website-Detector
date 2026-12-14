@@ -1,0 +1,161 @@
+{
+  "id": "43a6162c2a6e48d8b319bee5268cc610",
+  "url": "https://www.bobswatches.com/",
+  "final_url": "https://www.bobswatches.com/",
+  "title": "Buy and Sell Pre-Owned Luxury Watches | Bob's Watches",
+  "scanned_at": "2026-12-13T07:35:14+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "0 potential indicator(s) flagged; behaviour checks recorded 0 verified discrepancy/discrepancies, 0 with no discrepancy observed, 1 inconclusive, and 0 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 1,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [
+    {
+      "pattern": "preselection",
+      "finding_id": null,
+      "expected_action": "\"Reject\" should leave optional cookie categories disabled",
+      "observed_outcome": "Pressing the button tried to send data, which the scanner blocks, so the outcome is unknown",
+      "status": "inconclusive",
+      "evidence": "",
+      "kind": "consent_rejection",
+      "title": "Preselection"
+    }
+  ],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "inconclusive"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 44,
+    "links": 245,
+    "inputs": 5,
+    "forms": 6
+  },
+  "extracted": {
+    "buttons": [
+      "Reject",
+      "Accept",
+      "Search",
+      "Previous gift collections",
+      "Next gift collections",
+      "Get Your Value",
+      "Our Company",
+      "Services & Support",
+      "Buying & Selling",
+      "Shipping & Returns",
+      "Subscribe",
+      "Do Not Sell Or Share My Personal Information"
+    ],
+    "links": [
+      "Privacy Policy",
+      "Terms of Use",
+      "Contact Us",
+      "Locations",
+      "Sign Up",
+      "Login",
+      "Bob's Watches home",
+      "Rolex",
+      "Sell My Rolex",
+      "Luxury Watches",
+      "Sell My Watch",
+      "New Arrivals",
+      "Resources",
+      "Call Bob's Watches at (800) 494-3708",
+      "Go to cart page",
+      "Buy a Watch",
+      "Sell a Watch",
+      "ROLEX",
+      "OMEGA",
+      "CARTIER",
+      "BREITLING",
+      "PATEK PHILIPPE",
+      "AUDEMARS PIGUET",
+      "TUDOR",
+      "PANERAI",
+      "ORIS",
+      "LONGINES",
+      "TISSOT",
+      "IWC",
+      "GRAND SEIKO",
+      "JAEGER-LECOULTRE",
+      "Shop All Rolex",
+      "ROLEX Submariner",
+      "ROLEX Datejust",
+      "ROLEX Daytona",
+      "ROLEX Day-Date",
+      "ROLEX President",
+      "ROLEX GMT-Master II",
+      "Shop the Book",
+      "GRAND SEIKO Heritage $7,995"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://www.bobswatches.com/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.2964172876365905:1797140120:lOgwFESwabFyFFR2kXwuguqaSm4WydELdde3jitEJ2w/a6934a695b6b999b",
+    "POST https://www.bobswatches.com/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.2964172876365905:1797140120:lOgwFESwabFyFFR2kXwuguqaSm4WydELdde3jitEJ2w/a6934a695b6b999b"
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

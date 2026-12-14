@@ -1,0 +1,105 @@
+{% extends "shell.html" %}
+{% import "_ui.html" as ui %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set results = [("verified_discrepancy", "Verified discrepancy", "chart-4"), ("no_discrepancy_observed", "No discrepancy observed", "chart-3"), ("inconclusive", "Inconclusive", "chart-2"), ("not_tested", "Not tested", "chart-5")] %}
+
+<header class="page-head">
+  <div><h1>Dashboard</h1><p>Every audit saved on this computer, in one view.</p></div>
+  <a class="btn" href="{{ url_for('index') }}">{{ ui.icon("shield") }}Home</a>
+</header>
+
+<section class="card pad quick" id="start" aria-labelledby="quick-title">
+  <h2 id="quick-title">Audit a page</h2>
+  {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('start_scan') }}" id="scan-form" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="url" class="sr-only">Website address</label>
+    <input id="url" name="url" type="text" inputmode="url" class="input" required autocomplete="off" spellcheck="false" placeholder="example.com" value="{{ url }}">
+    <button type="submit" class="btn primary">{{ ui.icon("search") }}Run audit</button>
+  </form>
+  <p class="hint" id="hint" aria-live="polite">Scan only sites you own or have permission to test. Press <kbd>/</kbd> to type.</p>
+  {% if demo_base %}
+  <div class="samples"><span class="muted">Sample pages</span>
+    {% for file, label in [("deceptive.html", "Deceptive shop"), ("honest.html", "Fair shop"), ("borderline.html", "Borderline event")] %}
+    <button type="button" class="btn small" data-sample="{{ file }}" data-url="{{ demo_base }}{{ file }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="stats four">
+  {{ ui.stat(totals.audits, "Audits saved", "history", "blue") }}
+  {{ ui.stat(totals.sites, "Sites covered", "globe", "violet") }}
+  {{ ui.stat(totals.indicators, "Indicators found", "alert", "peach", timeline | map(attribute="indicators") | list) }}
+  {{ ui.stat(totals.differences, "Behaviour differences", "layers", "pink", timeline | map(attribute="differences") | list) }}
+</section>
+
+{% if totals.audits %}
+<section class="charts" aria-label="Charts across saved audits">
+  <figure class="card pad wide">
+    <figcaption>Audits over time</figcaption>
+    <ul class="key"><li><i style="background: var(--chart-1)"></i>Indicators</li><li><i style="background: var(--chart-4)"></i>Behaviour differences</li></ul>
+    {% set tallest = [timeline | map(attribute="indicators") | max, timeline | map(attribute="differences") | max, 1] | max %}
+    <ol class="columns">
+      {% for a in timeline %}
+      <li><a href="{{ url_for('show_report', report_id=a.id) }}" title="{{ a.url }}&#10;{{ a.indicators }} indicators, {{ a.differences }} differences" aria-label="{{ a.url }}: {{ a.indicators }} indicators, {{ a.differences }} differences">
+        <span class="pair"><i style="height: {{ 100 * a.indicators / tallest }}%; background: var(--chart-1)"><b>{{ a.indicators }}</b></i><i style="height: {{ 100 * a.differences / tallest }}%; background: var(--chart-4)"><b>{{ a.differences }}</b></i></span>
+        <small>{{ (a.when or "")[11:16] }}</small>
+      </a></li>
+      {% endfor %}
+    </ol>
+  </figure>
+
+  <figure class="card pad">
+    <figcaption>Indicators by pattern</figcaption>
+    {% set most = [patterns.values() | max if patterns else 0, 1] | max %}
+    <ul class="bars">
+      {% for key, name, text in ui.PATTERNS %}
+      <li title="{{ text }}"><span>{{ ui.icon(key) }}{{ name }}</span><span class="track"><i style="width: {{ 100 * patterns[key] / most }}%"></i></span><strong>{{ patterns[key] }}</strong></li>
+      {% endfor %}
+    </ul>
+  </figure>
+
+  <figure class="card pad">
+    <figcaption>Behaviour test results</figcaption>
+    {% set total = [statuses.values() | sum, 1] | max %}
+    <div class="donut-row">
+      <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="{% for key, label, color in results %}{{ label }}: {{ statuses[key] }}. {% endfor %}">
+        <circle class="donut-track" cx="60" cy="60" r="48"/>
+        {% set ns = namespace(start=0) %}
+        {% for key, label, color in results %}{% if statuses[key] %}
+        <circle class="seg" style="stroke: var(--{{ color }})" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="{{ [100 * statuses[key] / total - 0.8, 0.5] | max }} 100" stroke-dashoffset="{{ -ns.start }}"><title>{{ label }}: {{ statuses[key] }}</title></circle>
+        {% set ns.start = ns.start + 100 * statuses[key] / total %}{% endif %}{% endfor %}
+        <text x="60" y="62">{{ statuses.values() | sum }}</text><text class="sub" x="60" y="78">checks</text>
+      </svg>
+      <ul class="legend plain-legend">
+        {% for key, label, color in results %}<li><i style="background: var(--{{ color }})"></i>{{ label }}<strong>{{ statuses[key] }}</strong></li>{% endfor %}
+      </ul>
+    </div>
+  </figure>
+</section>
+
+<section class="card recent">
+  <div class="card-head"><h2>Recent audits</h2><a href="{{ url_for('show_history') }}">View all</a></div>
+  <div class="scroll">
+    <table class="history">
+      <tr><th>Address</th><th>Scanned (UTC)</th><th>Indicators</th><th>Result</th></tr>
+      {% for a in recent %}
+      <tr data-url="{{ a.url | lower }}">
+        <td><a href="{{ url_for('show_report', report_id=a.id) }}">{{ a.url }}</a></td>
+        <td class="nums">{{ (a.when or "")[:16] | replace("T", " ") }}</td>
+        <td class="nums">{{ "—" if a.scan_status == "failed" else a.indicators }}</td>
+        <td>{% if a.scan_status == "failed" %}{{ ui.badge("scan_failed", "Scan failed") }}{% elif a.differences %}{{ ui.badge("verified_discrepancy", a.differences ~ " verified") }}{% elif a.indicators %}{{ ui.badge("inconclusive", "Review indicators") }}{% elif a.scan_status == "completed_with_warnings" %}{{ ui.badge("inconclusive", "Warnings") }}{% else %}{{ ui.badge("no_discrepancy_observed", "No indicators") }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+{% else %}
+<div class="card">{{ ui.empty("No audits yet", "Run your first audit above. Its results will fill this dashboard.") }}</div>
+{% endif %}
+
+{% include "_scan.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scan.js') }}"></script>{% endblock %}

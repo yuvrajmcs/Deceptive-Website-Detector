@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TEST PAGE: borderline event</title>
+<style>
+  body { font-family: sans-serif; max-width: 40rem; margin: 1rem auto; }
+  button { font-size: 16px; padding: 10px 20px; }
+  #cookie-banner { border: 2px solid #333; padding: 1rem; margin-bottom: 1rem; }
+</style></head>
+<body>
+<p><strong>Local test page with debatable design choices. Not a real event.</strong></p>
+
+<div id="cookie-banner">
+  <p>This site uses cookies.</p>
+  <div class="cookie-actions">
+    <button type="button">Accept all</button>
+    <button type="button" id="manage">Manage preferences</button>
+  </div>
+  <div id="panel" hidden><button type="button">Reject all</button></div>
+</div>
+
+<h1>Community workshop</h1>
+<p>Limited seats: the room holds thirty.</p>
+<p>Early price ends in <span id="timer">--:--:--</span> (registration closes at midnight).</p>
+
+<script>
+  document.getElementById("manage").onclick = () => document.getElementById("panel").hidden = false;
+  // A genuine deadline: the next local midnight, the same for every visit.
+  const end = new Date(); end.setHours(24, 0, 0, 0);
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+    document.getElementById("timer").textContent =
+      pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
+  }
+  tick(); setInterval(tick, 500);
+</script>
+</body>
+</html>

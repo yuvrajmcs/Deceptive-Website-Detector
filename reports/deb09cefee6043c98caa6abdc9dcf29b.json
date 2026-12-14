@@ -1,0 +1,113 @@
+{
+  "id": "deb09cefee6043c98caa6abdc9dcf29b",
+  "url": "https://www.programiz.com/java-programming/online-compiler/",
+  "final_url": "https://www.programiz.com/java-programming/online-compiler/",
+  "title": "Online Java Compiler (Editor)",
+  "scanned_at": "2026-12-12T12:12:08+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "No indicators were found by the rules used. This does not show that the website is free of deceptive design.",
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 36,
+    "links": 42,
+    "inputs": 0,
+    "forms": 1
+  },
+  "extracted": {
+    "buttons": [
+      "Clear",
+      "Run",
+      "Output"
+    ],
+    "links": [
+      "Try Programiz PRO",
+      "Online Java Compiler",
+      "PRO \u276f"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxU3LATfZ3Od2sTaM8RL5whECbeA9-Id9K6JEN0nu06imuoXWftLrOybZn7y96VHBXamCCQCwAaEksY8e04QvyVO8qwvsDNeQzhaF7psJleZsQknFOuHLVujJKv-HeXimALbMFvYPA==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxU3LATfZ3Od2sTaM8RL5whECbeA9-Id9K6JEN0nu06imuoXWftLrOybZn7y96VHBXamCCQCwAaEksY8e04QvyVO8qwvsDNeQzhaF7psJleZsQknFOuHLVujJKv-HeXimALbMFvYPA==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxU3LATfZ3Od2sTaM8RL5whECbeA9-Id9K6JEN0nu06imuoXWftLrOybZn7y96VHBXamCCQCwAaEksY8e04QvyVO8qwvsDNeQzhaF7psJleZsQknFOuHLVujJKv-HeXimALbMFvYPA==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxU3LATfZ3Od2sTaM8RL5whECbeA9-Id9K6JEN0nu06imuoXWftLrOybZn7y96VHBXamCCQCwAaEksY8e04QvyVO8qwvsDNeQzhaF7psJleZsQknFOuHLVujJKv-HeXimALbMFvYPA==",
+    "POST https://j.clarity.ms/collect",
+    "POST https://j.clarity.ms/collect",
+    "POST https://analytics.google.com/g/collect?v=2&tid=G-YJM03XN8Q2&gtm=45je6c91v877263288za20ozb77144609zd77144609xf1&_p=1797077523197&_gaz=1&gcs=G1--&gcd=13l3l3l3l5l1&npa=0&dma=0&tcfd=10000&_eu=AAAAAGAC&cid",
+    "POST https://stats.g.doubleclick.net/g/collect?v=2&tid=G-YJM03XN8Q2&cid=1240265091.1797077526&gtm=45je6c91v877263288za20ozb77144609zd77144609xf1&rcb=8&aip=1&dma=0&gcs=G1--&gcd=13l3l3l3l5l1&npa=0&frm=0&tag_",
+    "POST https://j.clarity.ms/collect",
+    "POST https://j.clarity.ms/collect",
+    "POST https://analytics.google.com/g/collect?v=2&tid=G-YJM03XN8Q2&gtm=45je6c91v877263288za20gzb77144609zd77144609xf1&_p=1797077523197&gcs=G1--&gcd=13l3l3l3l5l1&npa=0&dma=0&tcfd=10000&_eu=AAAAAGQC&cid=124026",
+    "POST https://www.google.com/g/collect?v=2&tid=G-YJM03XN8Q2&gtm=45je6c91v877263288za20ozb77144609zd77144609xf1&_p=1797077523197&_gaz=1&gcs=G1--&gcd=13l3l3l3l5l1&npa=0&dma=0&tcfd=10000&_eu=AAAAAGAC&cid=12402",
+    "POST https://www.google.com/g/collect?v=2&tid=G-YJM03XN8Q2&gtm=45je6c91v877263288za20gzb77144609zd77144609xf1&_p=1797077523197&gcs=G1--&gcd=13l3l3l3l5l1&npa=0&dma=0&tcfd=10000&_eu=AAAAAGQC&cid=1240265091.1",
+    "POST https://api.btloader.com/exd?tid=zcaIS4nqv4-0Rr7kaLde-a26a2ae562&sid=60pqor6hBB-WyMRHxgGv-a26a2ae562&cv=2.1.199&upapi=true",
+    "POST https://stats.fms.azerion.com/",
+    "POST https://id5-sync.com/api/config/prebid",
+    "POST https://stats.fms.azerion.com/",
+    "POST https://www.programiz.com/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.765505587294986:1797071725:azhLg0d6EsX_uI0IpKGGyIZwuoqqxMokm49JCO9-Exo/a68ca2a76c139eac",
+    "POST https://ba.fms.azerion.com/bid_analytics/init",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxU3LATfZ3Od2sTaM8RL5whECbeA9-Id9K6JEN0nu06imuoXWftLrOybZn7y96VHBXamCCQCwAaEksY8e04QvyVO8qwvsDNeQzhaF7psJleZsQknFOuHLVujJKv-HeXimALbMFvYPA=="
+  ],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

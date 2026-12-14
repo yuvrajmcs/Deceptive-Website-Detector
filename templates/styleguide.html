@@ -1,0 +1,52 @@
+{% extends "shell.html" %}
+{% import "_ui.html" as ui %}
+{% block title %}Style guide{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Style guide</h1><p>Tokens and base components used across the product.</p></div></header>
+
+<section class="card pad">
+  <h2>Colour tokens</h2>
+  <div class="swatches">
+    {% for name in ["bg", "surface", "subtle", "border", "text", "muted", "faint", "accent", "accent-soft", "accent-deep", "success", "warning", "danger", "chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] %}
+    <div><i style="background: var(--{{ name }})"></i><code>--{{ name }}</code></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card pad">
+  <h2>Type</h2>
+  <p class="display">Inter headline <span class="gradient-text">with gradient words</span></p>
+  <h2>Section title</h2><h1>Page title</h1><p>Body text at 14px.</p><p class="intro">Intro text at 18px, muted.</p>
+  <code>JetBrains Mono: detect_patterns(website_data)</code>
+</section>
+
+<section class="card pad">
+  <h2>Buttons and badges</h2>
+  <div class="row">
+    <button type="button" class="btn primary">Primary</button><button type="button" class="btn">Secondary</button>
+    <button type="button" class="btn ghost">Ghost</button><button type="button" class="btn danger">Danger</button>
+    <button type="button" class="btn dark">Dark</button><button type="button" class="btn primary small">Small</button>
+    <button type="button" class="btn" data-toast="This is a toast message.">Show toast</button>
+    <button type="button" class="icon-btn" data-tip="Tooltip text" aria-label="Example with tooltip">{{ ui.icon("shield") }}</button>
+  </div>
+  <div class="row">{% for s in ["verified_discrepancy", "no_discrepancy_observed", "inconclusive", "not_tested", "potential"] %}{{ ui.badge(s) }}{% endfor %}</div>
+</section>
+
+<section class="stats">
+  {{ ui.stat(7, "Patterns checked", "shield", "violet") }}
+  {{ ui.stat(5, "Behaviour tests", "layers", "mint") }}
+</section>
+
+<section class="card pad">
+  <h2>Tabs, loading and empty states</h2>
+  <div class="tabs" role="tablist" aria-label="Example tabs">
+    <i class="tab-ink" aria-hidden="true"></i>
+    <button type="button" role="tab" aria-selected="true" aria-controls="eg-1">Loading</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="eg-2">Empty</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="eg-3">Error</button>
+  </div>
+  <div id="eg-1" role="tabpanel"><div class="skeleton" style="width: 60%"></div><div class="skeleton"></div><div class="skeleton" style="width: 80%"></div></div>
+  <div id="eg-2" role="tabpanel" hidden>{{ ui.empty("Nothing here yet", "Run an audit to fill this view.") }}</div>
+  <div id="eg-3" role="tabpanel" hidden>{{ ui.empty("That did not work", "Check the address and try again.", "sad") }}</div>
+</section>
+{% endblock %}

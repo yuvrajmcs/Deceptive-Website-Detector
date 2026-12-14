@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickCart | SwiftKey Pro Mechanical Keyboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.4px; }
+    .brand span { color: #818cf8; }
+    .demo-tag {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    main {
+      max-width: 980px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      padding: 34px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+    .visual-box {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .category-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 1.85rem; color: var(--navy); margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .price-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .price { font-size: 2rem; font-weight: 800; color: var(--navy); }
+    .fee-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .specs {
+      margin: 0 0 22px 18px;
+      color: #334155;
+      font-size: 0.92rem;
+    }
+    .specs li { margin: 5px 0; }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-checkout {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--indigo);
+      color: #fff;
+      padding: 14px 22px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .btn-checkout:hover { background: var(--indigo-dark); }
+    .btn-preview {
+      width: 100%;
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .cart-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    footer {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 768px) {
+      .product-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Quick<span>Cart</span></div>
+    <div class="demo-tag">Synthetic Test Case #06 — Hidden Costs</div>
+  </header>
+
+  <main>
+    <section class="product-card" id="quickcart-product">
+      <div class="visual-box">
+        <svg width="240" height="150" viewBox="0 0 240 150" role="img" aria-label="SwiftKey Pro Mechanical Keyboard illustration">
+          <rect x="14" y="25" width="212" height="100" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="3" />
+          <rect x="26" y="38" width="24" height="16" rx="3" fill="#818cf8" />
+          <rect x="56" y="38" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="86" y="38" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="116" y="38" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="146" y="38" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="176" y="38" width="38" height="16" rx="3" fill="#475569" />
+          <rect x="26" y="62" width="32" height="16" rx="3" fill="#334155" />
+          <rect x="64" y="62" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="94" y="62" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="124" y="62" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="154" y="62" width="24" height="16" rx="3" fill="#334155" />
+          <rect x="184" y="62" width="30" height="16" rx="3" fill="#475569" />
+          <rect x="26" y="88" width="38" height="16" rx="3" fill="#334155" />
+          <rect x="70" y="88" width="96" height="16" rx="3" fill="#475569" />
+          <rect x="172" y="88" width="42" height="16" rx="3" fill="#818cf8" />
+        </svg>
+        <p style="margin-top: 12px; font-size: 0.85rem; color: #475569;">75% Compact Layout • Tactile Switches</p>
+      </div>
+
+      <div>
+        <div class="category-label">Computer Peripherals</div>
+        <h1 id="product-title">SwiftKey Pro Mechanical Keyboard</h1>
+        <p class="subtitle">Hot-swappable wireless mechanical keyboard with aluminium top plate and USB-C charging.</p>
+
+        <div class="price-box">
+          <div class="price" id="advertised-price">₹2,499</div>
+          <p class="fee-note" id="checkout-fee-hint">Additional charges are calculated at checkout.</p>
+        </div>
+
+        <ul class="specs">
+          <li>Tri-mode wireless (2.4 GHz, Bluetooth 5.1, wired USB-C)</li>
+          <li>PBT double-shot keycaps with per-key white backlight</li>
+          <li>4,000 mAh rechargeable battery</li>
+        </ul>
+
+        <div class="actions">
+          <a href="quickcart_checkout.html" class="btn-checkout" id="proceed-checkout-link">Continue to checkout</a>
+          <button type="button" class="btn-preview" id="preview-cart-btn">Preview item in cart</button>
+        </div>
+
+        <div class="cart-status" id="cart-preview-box" role="status" aria-live="polite">
+          <strong>Item preview:</strong> SwiftKey Pro Mechanical Keyboard (₹2,499) ready. Use "Continue to checkout" to view the next stage breakdown.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="quickcart-disclaimer">
+    Academic Demonstration Notice: QuickCart is a synthetic test shop created to demonstrate hidden-cost disclosure across checkout stages.
+  </footer>
+
+  <script>
+    document.getElementById("preview-cart-btn").addEventListener("click", function () {
+      document.getElementById("cart-preview-box").style.display = "block";
+      this.textContent = "Item in Cart Preview (₹2,499)";
+    });
+  </script>
+</body>
+</html>

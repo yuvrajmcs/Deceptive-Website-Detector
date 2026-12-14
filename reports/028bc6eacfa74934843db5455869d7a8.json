@@ -1,0 +1,130 @@
+{
+  "id": "028bc6eacfa74934843db5455869d7a8",
+  "url": "https://www.firstcry.com/",
+  "final_url": "https://www.firstcry.com/",
+  "title": "Baby Products Online India: Newborn Baby Products & Kids Online Shopping at FirstCry.com",
+  "scanned_at": "2026-12-14T12:45:25+00:00",
+  "scan_status": "completed_with_warnings",
+  "warning": "Browser reported 1 script error(s) while loading the page.",
+  "summary": "No indicators were extracted, but the scan completed with warnings. Do not treat this result as evidence that the website is free of deceptive design.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 150,
+    "links": 250,
+    "inputs": 3,
+    "forms": 1
+  },
+  "extracted": {
+    "buttons": [
+      "Select location"
+    ],
+    "links": [
+      "Support",
+      "Track Order",
+      "FirstCry Parenting",
+      "Shortlist",
+      "0 Cart",
+      "ALL CATEGORIES",
+      "BOY FASHION",
+      "GIRL FASHION",
+      "FOOTWEAR",
+      "TOYS",
+      "DIAPERING",
+      "GEAR",
+      "FEEDING",
+      "BATH",
+      "NURSERY",
+      "MOMS",
+      "HEALTH",
+      "BOUTIQUES"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://jarvis.fcappservices.in/api/getHTMLTemplateByUrl",
+    "POST https://www.firstcry.com/region/localityinfo",
+    "POST https://jarvis.fcappservices.in/api/registereventmodel",
+    "POST https://www.firstcry.com/offers/getSegment",
+    "POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=688836547&t=pageview&_s=1&dl=https%3A%2F%2Fwww.firstcry.com%2F&ul=en-us&dt=Baby%20Products%20Online%20India%3A%20Newborn%20Baby%20Products%20%2",
+    "POST https://jarvis.fcappservices.in/api/getAuthToken",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxVmpjOap3OrnANwfB6XPLV2e7zvP9WZJF47cDINNfrlBn_rzyLIs6tb5yan2BLHQY25sjgtbpchxDhBRHjjCJQSgbddHbMHOzgykqlrg0TAE_USCcYP1KH3r_TORUmc9B-MZVGLuQ==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxUjZA2AdKzmXGOINrNHRW7JN5NGg_FOKjjJBwC49fqpsFoRN_fvmd4kJlSGGPiCVmFDipLUkTE-qKxWYsRVd1WMI8HD7KwJhpDwxnjwjWD5mxg8Thc3XSTCvAhnc1mKjXVDRLsiBg==",
+    "POST https://fundingchoicesmessages.google.com/el/AGSKWxXMQxMX6qdckWqAL1cUAXO9Le5P5fLinCekp_cm7Qv7T4NOZiWe6UajozkEYqivXtAp1-siebwTT4PH0Yv7MPz-Elnb01sZ4CFOlMhWTHbnsGYVJLZJOnYpXybLYNnu_2WugLXlNA=="
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

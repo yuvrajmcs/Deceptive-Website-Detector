@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% block body_class %}app{% endblock %}
+{% block body %}
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="workspace" href="{{ url_for('dashboard') }}">{{ ui.logo() }}<span><strong>Deceptive Design</strong><small>Detector</small></span></a>
+    <nav>
+      <i class="nav-pill" aria-hidden="true"></i>
+      <p>Audit</p>
+      <a href="{{ url_for('dashboard') }}" data-tip="Dashboard" {{ 'aria-current=page' if page == 'dashboard' }}>{{ ui.icon("home") }}<span>Dashboard</span></a>
+      <a href="{{ url_for('dashboard') }}#start" data-tip="New audit">{{ ui.icon("plus") }}<span>New audit</span></a>
+      <a href="{{ url_for('show_history') }}" data-tip="History" {{ 'aria-current=page' if page == 'history' }}>{{ ui.icon("history") }}<span>History</span></a>
+      {% if page == "report" %}<a href="#content" data-tip="This report" aria-current="page">{{ ui.icon("layers") }}<span>This report</span></a>{% endif %}
+      <p>Product</p>
+      <a href="{{ url_for('index') }}" data-tip="Home">{{ ui.icon("shield") }}<span>Home</span></a>
+      <a href="{{ url_for('style_guide') }}" data-tip="Style guide" {{ 'aria-current=page' if page == 'style' }}>{{ ui.icon("grid") }}<span>Style guide</span></a>
+    </nav>
+    <button type="button" class="btn ghost small collapse" id="collapse" aria-label="Collapse sidebar">{{ ui.icon("panel") }}<span>Collapse</span></button>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn only-mobile" id="open-nav" aria-label="Open navigation">{{ ui.icon("menu") }}</button>
+      <button type="button" class="searchbox" data-palette>{{ ui.icon("search") }}<span>Search or jump to</span><kbd>Ctrl K</kbd></button>
+      <span class="status-pill"><i></i>{{ "Demo mode" if demo_base else "Scanner ready" }}</span>
+      <div class="menu">
+        <button type="button" class="icon-btn" data-menu="notices" aria-expanded="false" aria-label="Recent audits with differences">{{ ui.icon("bell") }}{% if notices %}<i class="ping"></i>{% endif %}</button>
+        <div class="popover" id="notices" hidden>
+          <p class="pop-title">Behaviour differences</p>
+          {% for a in notices %}<a href="{{ url_for('show_report', report_id=a.id) }}"><strong>{{ a.differences }} observed</strong><span>{{ a.url }}</span></a>
+          {% else %}<p class="muted">None in your saved audits.</p>{% endfor %}
+        </div>
+      </div>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><span class="on-light">{{ ui.icon("moon") }}</span><span class="on-dark">{{ ui.icon("sun") }}</span></button>
+      <div class="menu">
+        <button type="button" class="avatar" data-menu="account" aria-expanded="false" aria-label="Open menu">{{ ui.mascot() }}</button>
+        <div class="popover" id="account" hidden>
+          <a href="{{ url_for('index') }}#how">How it works</a>
+          <a href="{{ url_for('show_history') }}">Audit history</a>
+          <a href="{{ url_for('style_guide') }}">Style guide</a>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="content">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+{% endblock %}

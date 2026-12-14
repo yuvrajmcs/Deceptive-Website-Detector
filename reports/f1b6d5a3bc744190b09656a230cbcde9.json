@@ -1,0 +1,157 @@
+{
+  "id": "f1b6d5a3bc744190b09656a230cbcde9",
+  "url": "https://www.fashionnova.com/",
+  "final_url": "https://www.fashionnova.com/",
+  "title": "Fashion Nova | Trendy Clothes for Women, Men & Plus Sizes",
+  "scanned_at": "2026-12-13T07:30:47+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "No indicators were found by the rules used. This does not show that the website is free of deceptive design.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 26,
+    "links": 120,
+    "inputs": 0,
+    "forms": 1
+  },
+  "extracted": {
+    "buttons": [
+      "Pause announcement",
+      "Search",
+      "Search By Image",
+      "\ud83c\uddfa\ud83c\uddf8",
+      "Account",
+      "Go to cart",
+      "Scroll button",
+      "For You",
+      "New In",
+      "Sale",
+      "Dresses",
+      "Jeans",
+      "Sets",
+      "Submit"
+    ],
+    "links": [
+      "ORDER BY 12/15 STANDARD SHIPPING \ud83c\udf81 TO GET IT BEFORE X-MAS \ud83c\udf81 ORDER BY 12/15 STANDARD SHIPPING \ud83c\udf81 TO GET IT BEFORE X-MAS \ud83c\udf81 ORDER BY 12/15 STANDARD SHIPPING \ud83c\udf81 TO GET IT BEFORE X-MAS \ud83c\udf81 ORDER BY 12/15",
+      "Fashion Nova home",
+      "WOMEN",
+      "PLUS+CURVE",
+      "MEN",
+      "NEW SPORT",
+      "KIDS",
+      "Recently Viewed",
+      "Go to wishlist page",
+      "New In",
+      "Clothing",
+      "Holiday Deals",
+      "Holiday Shop",
+      "Jeans",
+      "Dresses",
+      "Matching Sets",
+      "Tops",
+      "Loungewear",
+      "Jackets",
+      "Sweaters",
+      "Shoes",
+      "Formal Shop",
+      "Jumpsuits",
+      "Bottoms",
+      "Lingerie & Sleep",
+      "Accessories",
+      "Sale",
+      "Nova Luxe",
+      "Fabric Studio: Signature Fleece",
+      "Sag Energy",
+      "Holiday Hues",
+      "You\u2019re Invited",
+      "Dresses",
+      "Matching Sets",
+      "Tops",
+      "Bottoms",
+      "Sweaters",
+      "Shoes",
+      "Cold Weather Accessories",
+      "Download on the App Store"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://o4504566675341312.ingest.sentry.io/api/4506582579085312/envelope/?sentry_version=7&sentry_key=e7c5d00f7ff26a82791e5ece4cbfb27c&sentry_client=sentry.javascript.react-router%2F10.58.0",
+    "POST https://undgb.fashionnova.com/sst-ev",
+    "POST https://api.nosto.com/v1/graphql",
+    "POST https://api.nosto.com/v1/graphql",
+    "POST https://www.fashionnova.com/api/unstable/graphql.json",
+    "POST https://api.powl.io/event/v1/events?platform=shopify",
+    "POST https://fashionnova.attn.tv/unrenderedCreative?v=2026.12.4&r=&id=91d545151e2046a6b48fd7eae174abdc&pv=1&l=https%3A%2F%2Fwww.fashionnova.com%2F&w=1280&h=800&ss_ref=ORGANIC&ses=9ffefef7527941cc92a4f548cb"
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

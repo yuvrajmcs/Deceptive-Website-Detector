@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GadgetBay | Pulse Smart Watch</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; }
+    .brand span { color: #60a5fa; }
+    .demo-tag {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    main {
+      max-width: 1040px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      padding: 36px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .visual-box {
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .category-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 1.9rem; color: var(--primary); margin-bottom: 8px; }
+    .rating { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .price { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .mrp { text-decoration: line-through; color: var(--muted); font-size: 1.05rem; }
+    .discount { color: #15803d; font-weight: 600; font-size: 0.95rem; }
+
+    /* Deceptive Scarcity Indicators */
+    .scarcity-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid var(--danger);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .stock-warning {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+    }
+    .stock-subtext {
+      color: #991b1b;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .viewer-banner {
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      color: var(--amber);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .specs {
+      list-style: none;
+      margin-bottom: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .specs li {
+      font-size: 0.92rem;
+      padding: 5px 0;
+      color: #334155;
+    }
+    .btn-cart {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-cart:hover { background: var(--accent-hover); }
+    .confirmation-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    footer {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .product-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Gadget<span>Bay</span></div>
+    <div class="demo-tag">Synthetic Test Case #04 — Scarcity</div>
+  </header>
+
+  <main>
+    <section class="product-card" id="product-container">
+      <div class="visual-box">
+        <!-- Self-contained inline SVG smartwatch graphic -->
+        <svg width="210" height="250" viewBox="0 0 210 250" role="img" aria-label="Pulse Smart Watch illustration">
+          <rect x="72" y="10" width="66" height="55" rx="8" fill="#334155" />
+          <rect x="72" y="185" width="66" height="55" rx="8" fill="#334155" />
+          <rect x="42" y="55" width="126" height="140" rx="26" fill="#0f172a" stroke="#64748b" stroke-width="4" />
+          <rect x="54" y="67" width="102" height="116" rx="18" fill="#1e293b" />
+          <text x="105" y="112" fill="#60a5fa" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">10:42</text>
+          <text x="105" y="136" fill="#34d399" font-family="sans-serif" font-size="12" text-anchor="middle">♥ 74 BPM</text>
+          <text x="105" y="156" fill="#94a3b8" font-family="sans-serif" font-size="11" text-anchor="middle">8,420 STEPS</text>
+        </svg>
+        <p style="margin-top: 12px; font-size: 0.85rem; color: #475569;">Midnight Black • 44mm AMOLED</p>
+      </div>
+
+      <div>
+        <div class="category-label">Wearable Electronics</div>
+        <h1 id="product-title">Pulse Smart Watch</h1>
+        <div class="rating">★★★★☆ 4.4 (1,284 verified ratings)</div>
+
+        <div class="price-row">
+          <span class="price" id="product-price">₹1,799</span>
+          <span class="mrp">₹3,499</span>
+          <span class="discount">49% OFF</span>
+        </div>
+
+        <!-- Deceptive Pattern: Hardcoded Scarcity Claim -->
+        <div class="scarcity-box" id="scarcity-warning-box" role="alert">
+          <span class="stock-warning" id="low-stock-message">Only 2 left in stock!</span>
+          <p class="stock-subtext" id="low-stock-subtext">Low stock alert: High demand item likely to sell out soon.</p>
+        </div>
+
+        <!-- Deceptive Pattern: Hardcoded Concurrent Viewer Pressure -->
+        <div class="viewer-banner" id="live-viewer-message">
+          12 people are viewing this product right now!
+        </div>
+
+        <ul class="specs">
+          <li><strong>Display:</strong> 1.78-inch Always-On AMOLED Touch Display</li>
+          <li><strong>Battery Life:</strong> Up to 10 days on a single charge</li>
+          <li><strong>Sensors:</strong> Continuous Heart Rate, SpO2, Sleep Monitor</li>
+          <li><strong>Water Resistance:</strong> IP68 Dust &amp; Water Resistant</li>
+        </ul>
+
+        <button type="button" class="btn-cart" id="add-to-cart-btn">Add to Cart</button>
+
+        <div class="confirmation-panel" id="cart-confirmation" role="status" aria-live="polite">
+          <strong>Demo Action Recorded:</strong> "Pulse Smart Watch" (₹1,799) added to simulated cart. No inventory was deducted and no real order was created.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="synthetic-disclaimer">
+    Academic Demonstration Notice: Stock counts ("Only 2 left in stock!") and viewer metrics ("12 people are viewing this product right now!") are hardcoded synthetic claims without a backend inventory system.
+  </footer>
+
+  <script>
+    // Synthetic demonstration constants (no live inventory or telemetry)
+    const PRODUCT_DATA = {
+      name: "Pulse Smart Watch",
+      price: 1799,
+      hardcodedStockCount: 2,
+      hardcodedViewerCount: 12
+    };
+
+    const addToCartBtn = document.getElementById("add-to-cart-btn");
+    const confirmationPanel = document.getElementById("cart-confirmation");
+
+    // Display a local demo confirmation without modifying stock or submitting orders
+    addToCartBtn.addEventListener("click", function () {
+      confirmationPanel.style.display = "block";
+      addToCartBtn.textContent = "Added to Cart (Demo)";
+    });
+  </script>
+</body>
+</html>

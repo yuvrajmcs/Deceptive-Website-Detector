@@ -1,0 +1,164 @@
+{
+  "id": "87c02b46762844da8b268c5a2bab5bf6",
+  "url": "http://127.0.0.1:5000/demo/06_quickcart_hidden_costs.html",
+  "final_url": "http://127.0.0.1:5000/demo/06_quickcart_hidden_costs.html",
+  "title": "TripEase | Curated Holiday Destinations",
+  "scanned_at": "2026-12-14T12:11:15+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "3 potential indicator(s) flagged; behaviour checks recorded 2 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 1 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 3,
+    "verified_discrepancy": 2,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 1
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "preselection",
+      "status": "potential",
+      "evidence": "checkbox \"Analytics & Performance Cookies\" is selected by default",
+      "explanation": "The option appears optional yet is selected before the user does anything.",
+      "confidence": 0.8,
+      "selector": "#chk-analytics",
+      "kind": "optional",
+      "id": "F1",
+      "title": "Preselection",
+      "box": null,
+      "verification": {
+        "pattern": "preselection",
+        "finding_id": "F1",
+        "expected_action": "An optional choice should not be selected before the user acts",
+        "observed_outcome": "The control was already selected on a fresh page load",
+        "status": "verified_discrepancy",
+        "evidence": "Checked state read before any interaction: true"
+      }
+    },
+    {
+      "pattern": "preselection",
+      "status": "potential",
+      "evidence": "checkbox \"Third-Party Advertising & Retargeting\" is selected by default",
+      "explanation": "The option appears optional yet is selected before the user does anything.",
+      "confidence": 0.8,
+      "selector": "#chk-marketing",
+      "kind": "optional",
+      "id": "F2",
+      "title": "Preselection",
+      "box": null,
+      "verification": {
+        "pattern": "preselection",
+        "finding_id": "F2",
+        "expected_action": "An optional choice should not be selected before the user acts",
+        "observed_outcome": "The control was already selected on a fresh page load",
+        "status": "verified_discrepancy",
+        "evidence": "Checked state read before any interaction: true"
+      }
+    },
+    {
+      "pattern": "obstruction",
+      "status": "needs_verification",
+      "evidence": "Consent banner offers 'Accept All Cookies', 'Manage Preferences' but no direct reject option",
+      "explanation": "Accepting takes one click, while refusing appears to need extra steps.",
+      "confidence": 0.6,
+      "selector": "#manage-preferences-link",
+      "kind": "hidden_reject",
+      "id": "F3",
+      "title": "Obstruction",
+      "box": {
+        "x": 386,
+        "y": 741,
+        "width": 119,
+        "height": 21
+      },
+      "verification": {
+        "pattern": "obstruction",
+        "finding_id": "F3",
+        "expected_action": "Refusing should take no more steps than accepting",
+        "observed_outcome": "The settings control is not safe to press automatically",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 2,
+      "checked": "page rules applied",
+      "tests": "verified_discrepancy"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 1,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 4,
+    "links": 1,
+    "inputs": 3,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [
+      "\u00d7",
+      "Accept All Cookies"
+    ],
+    "links": [
+      "Manage Preferences"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

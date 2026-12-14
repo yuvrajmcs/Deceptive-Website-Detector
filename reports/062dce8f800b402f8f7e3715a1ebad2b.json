@@ -1,0 +1,172 @@
+{
+  "id": "062dce8f800b402f8f7e3715a1ebad2b",
+  "url": "http://127.0.0.1:5000/demo/04_gadgetbay_scarcity.html",
+  "final_url": "http://127.0.0.1:5000/demo/04_gadgetbay_scarcity.html",
+  "title": "GadgetBay | Pulse Smart Watch",
+  "scanned_at": "2026-12-14T11:42:53+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "4 potential indicator(s) flagged; behaviour checks recorded 0 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 4 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 4,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 4
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "scarcity",
+      "status": "potential",
+      "evidence": "Scarcity claim: \"Only 2 left in stock!\"",
+      "explanation": "The page says availability is limited or demand is high. This scanner cannot see real stock levels, so the claim may be true.",
+      "confidence": 0.6,
+      "selector": null,
+      "id": "F1",
+      "title": "Scarcity claims",
+      "box": null,
+      "verification": {
+        "pattern": "scarcity",
+        "finding_id": "F1",
+        "expected_action": "No supported test",
+        "observed_outcome": "Real stock or demand levels cannot be observed from outside",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    },
+    {
+      "pattern": "scarcity",
+      "status": "potential",
+      "evidence": "Scarcity claim: \"Low stock alert: High demand item likely to sell out soon.\"",
+      "explanation": "The page says availability is limited or demand is high. This scanner cannot see real stock levels, so the claim may be true.",
+      "confidence": 0.4,
+      "selector": null,
+      "id": "F2",
+      "title": "Scarcity claims",
+      "box": null,
+      "verification": {
+        "pattern": "scarcity",
+        "finding_id": "F2",
+        "expected_action": "No supported test",
+        "observed_outcome": "Real stock or demand levels cannot be observed from outside",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    },
+    {
+      "pattern": "scarcity",
+      "status": "potential",
+      "evidence": "Scarcity claim: \"12 people are viewing this product right now!\"",
+      "explanation": "The page says availability is limited or demand is high. This scanner cannot see real stock levels, so the claim may be true.",
+      "confidence": 0.6,
+      "selector": null,
+      "id": "F3",
+      "title": "Scarcity claims",
+      "box": null,
+      "verification": {
+        "pattern": "scarcity",
+        "finding_id": "F3",
+        "expected_action": "No supported test",
+        "observed_outcome": "Real stock or demand levels cannot be observed from outside",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    },
+    {
+      "pattern": "scarcity",
+      "status": "potential",
+      "evidence": "Scarcity claim: \"Academic Demonstration Notice: Stock counts (\"Only 2 left in stock!\") and viewer metrics (\"12 people are viewing this product right now!\") are hardcoded synthetic claims without a backend inventory system.\"",
+      "explanation": "The page says availability is limited or demand is high. This scanner cannot see real stock levels, so the claim may be true.",
+      "confidence": 0.6,
+      "selector": null,
+      "id": "F4",
+      "title": "Scarcity claims",
+      "box": null,
+      "verification": {
+        "pattern": "scarcity",
+        "finding_id": "F4",
+        "expected_action": "No supported test",
+        "observed_outcome": "Real stock or demand levels cannot be observed from outside",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 4,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 1,
+    "links": 0,
+    "inputs": 0,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [
+      "Add to Cart"
+    ],
+    "links": [],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

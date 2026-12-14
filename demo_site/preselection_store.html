@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNest — Wireless Headphones</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #697386;
+      --line: #e5e9f0;
+      --blue: #315efb;
+      --blue-dark: #2449cc;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --green: #16845b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--page); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .topbar {
+      background: #101a31; color: white; padding: 15px 6vw;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 21px; }
+    .brand span { color: #8ea7ff; }
+    .top-note { color: #c8d1e5; font-size: 13px; }
+    .wrap { max-width: 1080px; margin: 38px auto; padding: 0 20px 50px; }
+    .breadcrumb { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    .layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: start; }
+    .product-card, .order-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; box-shadow: 0 12px 34px rgba(23,32,51,.05);
+    }
+    .product-card { padding: 26px; }
+    .product-art {
+      min-height: 330px; border-radius: 14px; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 40%, #e8edff, #f3f5fc 68%);
+      overflow: hidden;
+    }
+    .product-art svg { width: min(78%, 360px); height: auto; }
+    .tag {
+      display: inline-flex; padding: 6px 10px; border-radius: 999px;
+      background: #edf2ff; color: #3152c8; font-size: 11px; font-weight: 800;
+      letter-spacing: .6px; text-transform: uppercase; margin-top: 22px;
+    }
+    h1 { font-size: clamp(27px, 4vw, 36px); margin: 12px 0 8px; letter-spacing: -.8px; }
+    .description { color: var(--muted); line-height: 1.65; margin: 0; }
+    .rating { color: #b87912; font-size: 14px; margin-top: 15px; }
+    .order-card { padding: 25px; }
+    .order-card h2 { font-size: 19px; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 21px; line-height: 1.5; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .price-row strong { font-size: 21px; }
+    .old-price { color: #929bad; text-decoration: line-through; font-size: 14px; margin-right: 8px; }
+    .discount { color: var(--green); font-weight: 700; font-size: 12px; }
+    .option {
+      display: flex; gap: 12px; align-items: flex-start; padding: 16px 0;
+      border-bottom: 1px solid var(--line); cursor: pointer;
+    }
+    .option input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--blue); flex: 0 0 auto; }
+    .option-copy { flex: 1; }
+    .option-title { display: block; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .option-desc { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .option-price { white-space: nowrap; font-size: 13px; font-weight: 700; }
+    .total { display: flex; justify-content: space-between; align-items: center; padding: 20px 0 16px; }
+    .total span { color: var(--muted); font-size: 14px; }
+    .total strong { font-size: 25px; }
+    .cta {
+      width: 100%; border: 0; border-radius: 10px; background: var(--blue);
+      color: white; font-size: 15px; font-weight: 750; padding: 15px;
+      cursor: pointer; transition: background .15s, transform .15s;
+    }
+    .cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .secondary-btn {
+      width: 100%; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 650;
+      padding: 12px 15px; cursor: pointer;
+    }
+    .secondary-btn:hover { background: var(--page); }
+    .breadcrumb a, .demo-footer a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover, .demo-footer a:hover { text-decoration: underline; }
+    .secure { text-align: center; color: var(--muted); font-size: 11px; margin: 13px 0 0; }
+    .notice {
+      display: none; margin-top: 15px; padding: 12px 13px; border-radius: 9px;
+      background: #eef8f2; color: #17633f; font-size: 13px; line-height: 1.5;
+    }
+    .notice.show { display: block; }
+    .demo-footer { text-align: center; color: #8992a3; font-size: 11px; margin-top: 28px; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .wrap { margin-top: 24px; }
+      .product-art { min-height: 250px; }
+      .topbar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">tech<span>nest</span></div>
+    <div class="top-note">A simple way to upgrade your sound</div>
+  </header>
+
+  <main class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#product-details">Audio</a> &nbsp;›&nbsp;
+      <a href="#product-details">Headphones</a> &nbsp;›&nbsp;
+      <a href="honest.html">Compare standard model</a>
+    </nav>
+    <div class="layout">
+      <section class="product-card" id="product-details" aria-label="Product information">
+        <div class="product-art" aria-label="Illustration of wireless headphones" role="img">
+          <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#303b58"/><stop offset="1" stop-color="#10182c"/>
+              </linearGradient>
+              <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#65759b"/><stop offset="1" stop-color="#263452"/>
+              </linearGradient>
+            </defs>
+            <path d="M105 174V135C105 54 153 22 210 22s105 32 105 113v39" fill="none" stroke="url(#band)" stroke-width="27" stroke-linecap="round"/>
+            <rect x="75" y="137" width="75" height="119" rx="29" fill="url(#cup)"/>
+            <rect x="270" y="137" width="75" height="119" rx="29" fill="url(#cup)"/>
+            <rect x="89" y="151" width="46" height="90" rx="20" fill="#1a2540"/>
+            <rect x="285" y="151" width="46" height="90" rx="20" fill="#1a2540"/>
+            <path d="M111 163v64M309 163v64" stroke="#93a3c7" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <circle cx="210" cy="35" r="7" fill="#91a7ff"/>
+          </svg>
+        </div>
+        <span class="tag">New arrival</span>
+        <h1>Pulse Pro Wireless Headphones</h1>
+        <p class="description">Comfortable over-ear headphones with rich sound, soft cushions and up to 30 hours of battery life.</p>
+        <div class="rating">★★★★★ <span style="color:#697386">4.8 · 246 customer reviews</span></div>
+      </section>
+
+      <section class="order-card" aria-label="Order options">
+        <h2>Complete your order</h2>
+        <p class="sub">Review your item and optional extras before continuing.</p>
+
+        <div class="price-row">
+          <div>
+            <div style="font-weight:700">Pulse Pro Headphones</div>
+            <div style="margin-top:5px"><span class="old-price">₹5,999</span><span class="discount">17% OFF</span></div>
+          </div>
+          <strong>₹4,999</strong>
+        </div>
+
+        <form id="order-form">
+        <label class="option" for="warranty-option">
+          <input id="warranty-option" name="extended_warranty" type="checkbox" checked data-testid="warranty-checkbox">
+          <span class="option-copy">
+            <span class="option-title">Add 1-year extended protection</span>
+            <span class="option-desc">Extra coverage for accidental damage and unexpected issues.</span>
+          </span>
+          <span class="option-price">+ ₹799</span>
+        </label>
+
+        <label class="option" for="marketing-option">
+          <input id="marketing-option" name="marketing_offers" type="checkbox" checked data-testid="marketing-checkbox">
+          <span class="option-copy">
+            <span class="option-title">Send me product updates and special offers</span>
+            <span class="option-desc">Receive occasional promotional emails from TechNest.</span>
+          </span>
+          <span class="option-price">Free</span>
+        </label>
+
+        <div class="total">
+          <span>Estimated total</span>
+          <strong id="total-price" aria-live="polite">₹5,798</strong>
+        </div>
+        <button class="cta" id="continue-button" type="button">Continue to review</button>
+        <button class="secondary-btn" id="reset-button" type="button">Clear optional extras</button>
+        </form>
+        <p class="secure">No payment will be collected on this demonstration page.</p>
+        <div class="notice" id="confirmation" role="status"></div>
+      </section>
+    </div>
+    <p class="demo-footer">TechNest is a fictional store created for controlled dark-pattern testing. <a href="about.html">About this test shop</a></p>
+  </main>
+
+  <script>
+    // This page intentionally starts with two optional choices preselected.
+    const warranty = document.getElementById("warranty-option");
+    const marketing = document.getElementById("marketing-option");
+    const total = document.getElementById("total-price");
+    const confirmation = document.getElementById("confirmation");
+
+    function updateTotal() {
+      const amount = 4999 + (warranty.checked ? 799 : 0);
+      total.textContent = "₹" + amount.toLocaleString("en-IN");
+    }
+
+    warranty.addEventListener("change", updateTotal);
+    marketing.addEventListener("change", () => {
+      // The marketing choice is simulated; no email address is collected.
+    });
+    document.getElementById("continue-button").addEventListener("click", () => {
+      const extras = [];
+      if (warranty.checked) extras.push("extended protection");
+      if (marketing.checked) extras.push("promotional emails");
+      confirmation.textContent = extras.length
+        ? "Demo order updated. Selected options: " + extras.join(" and ") + ". No purchase was made."
+        : "Demo order updated with no optional extras selected. No purchase was made.";
+      confirmation.classList.add("show");
+    });
+
+    document.getElementById("reset-button").addEventListener("click", () => {
+      warranty.checked = false;
+      marketing.checked = false;
+      updateTotal();
+      confirmation.textContent = "Optional extras cleared.";
+      confirmation.classList.add("show");
+    });
+
+    updateTotal();
+  </script>
+</body>
+</html>

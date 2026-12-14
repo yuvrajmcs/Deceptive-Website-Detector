@@ -1,0 +1,161 @@
+{
+  "id": "121f8491f34746ce9793309a5da0a901",
+  "url": "http://127.0.0.1:5000/demo/preselection_store.html",
+  "final_url": "http://127.0.0.1:5000/demo/preselection_store.html",
+  "title": "TechNest \u2014 Wireless Headphones",
+  "scanned_at": "2026-12-13T09:09:10+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "2 potential indicator(s) flagged; behaviour checks recorded 2 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 0 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 2,
+    "verified_discrepancy": 2,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "preselection",
+      "status": "potential",
+      "evidence": "checkbox \"Add 1-year extended protection Extra coverage for accidental damage and unexpected issues. + \u20b9799\" is selected by default",
+      "explanation": "The option appears optional yet is selected before the user does anything.",
+      "confidence": 0.8,
+      "selector": "#warranty-option",
+      "kind": "optional",
+      "id": "F1",
+      "title": "Preselection",
+      "box": {
+        "x": 705,
+        "y": 312,
+        "width": 429,
+        "height": 74
+      },
+      "verification": {
+        "pattern": "preselection",
+        "finding_id": "F1",
+        "expected_action": "An optional choice should not be selected before the user acts",
+        "observed_outcome": "The control was already selected on a fresh page load",
+        "status": "verified_discrepancy",
+        "evidence": "Checked state read before any interaction: true"
+      }
+    },
+    {
+      "pattern": "preselection",
+      "status": "potential",
+      "evidence": "checkbox \"Send me product updates and special offers Receive occasional promotional emails from TechNest. Free\" is selected by default",
+      "explanation": "The option appears optional yet is selected before the user does anything.",
+      "confidence": 0.8,
+      "selector": "#marketing-option",
+      "kind": "optional",
+      "id": "F2",
+      "title": "Preselection",
+      "box": {
+        "x": 705,
+        "y": 386,
+        "width": 429,
+        "height": 74
+      },
+      "verification": {
+        "pattern": "preselection",
+        "finding_id": "F2",
+        "expected_action": "An optional choice should not be selected before the user acts",
+        "observed_outcome": "The control was already selected on a fresh page load",
+        "status": "verified_discrepancy",
+        "evidence": "Checked state read before any interaction: true"
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 2,
+      "checked": "page rules applied",
+      "tests": "verified_discrepancy"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 2,
+    "links": 4,
+    "inputs": 2,
+    "forms": 1
+  },
+  "extracted": {
+    "buttons": [
+      "Continue to review",
+      "Clear optional extras"
+    ],
+    "links": [
+      "Audio",
+      "Headphones",
+      "Compare standard model",
+      "About this test shop"
+    ],
+    "choices": [
+      {
+        "label": "Add 1-year extended protection Extra coverage for accidental damage and unexpected issues. + \u20b9799",
+        "checked": true
+      },
+      {
+        "label": "Send me product updates and special offers Receive occasional promotional emails from TechNest. Free",
+        "checked": true
+      }
+    ]
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

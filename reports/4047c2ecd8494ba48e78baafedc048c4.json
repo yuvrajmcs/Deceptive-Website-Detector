@@ -1,0 +1,124 @@
+{
+  "id": "4047c2ecd8494ba48e78baafedc048c4",
+  "url": "http://127.0.0.1:5000/demo/confirmshaming_streamly.html",
+  "final_url": "http://127.0.0.1:5000/demo/confirmshaming_streamly.html",
+  "title": "Streamly \u2014 Membership Offer",
+  "scanned_at": "2026-12-13T09:17:50+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "1 potential indicator(s) flagged; behaviour checks recorded 0 verified discrepancy/discrepancies, 0 with no discrepancy observed, 0 inconclusive, and 1 not tested. Potential indicators are heuristic signals, not proof of deceptive intent.",
+  "verification_summary": {
+    "potential_indicators": 1,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 1
+  },
+  "detector_errors": [],
+  "findings": [
+    {
+      "pattern": "confirmshaming",
+      "status": "potential",
+      "evidence": "Choice label: \"No thanks, I prefer missing out on great shows and paying more for ads.\"",
+      "explanation": "The wording of this choice appears designed to make refusing feel foolish or guilty. Tone is partly subjective.",
+      "confidence": 0.75,
+      "selector": "#decline-offer",
+      "id": "F1",
+      "title": "Confirmshaming",
+      "box": {
+        "x": 430,
+        "y": 715,
+        "width": 420,
+        "height": 46
+      },
+      "verification": {
+        "pattern": "confirmshaming",
+        "finding_id": "F1",
+        "expected_action": "No supported test",
+        "observed_outcome": "Tone of wording has no behaviour to test",
+        "status": "not_tested",
+        "evidence": ""
+      }
+    }
+  ],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 1,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 2,
+    "links": 2,
+    "inputs": 0,
+    "forms": 0
+  },
+  "extracted": {
+    "buttons": [
+      "Yes! I want better entertainment",
+      "No thanks, I prefer missing out on great shows and paying more for ads."
+    ],
+    "links": [
+      "Membership",
+      "Help"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

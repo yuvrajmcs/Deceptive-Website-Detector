@@ -1,0 +1,143 @@
+{
+  "id": "ee1282be1dd04eb9ba44823bb5f40fec",
+  "url": "https://www.radioshack.com/",
+  "final_url": "https://www.radioshack.com/",
+  "title": "RadioShack",
+  "scanned_at": "2026-12-13T07:29:27+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "No indicators were found by the rules used. This does not show that the website is free of deceptive design.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 12,
+    "links": 187,
+    "inputs": 0,
+    "forms": 2
+  },
+  "extracted": {
+    "buttons": [
+      "Sign In",
+      "Categories",
+      "Close message",
+      "Close message",
+      "Slide 1",
+      "Slide 2",
+      "Slide 3",
+      "SUBSCRIBE"
+    ],
+    "links": [
+      "Radioshack's logo",
+      "My Wish List",
+      "My Cart",
+      "Radios & Vintage",
+      "Toys",
+      "Gaming",
+      "Speakers",
+      "Micro SD",
+      "Alkaline Batteries",
+      "CHRISTMAS DEALS",
+      "Subscribe Newsletter",
+      "Stores",
+      "Shop CES products",
+      "$30 OFF 35% OFF RETRO RADIO AM FM SW USB SD $54.99 $84.99",
+      "$27 OFF 50% OFF VINTAGE RADIO AM FM SW USB SD $27.49 $54.99",
+      "$25 OFF 50% OFF VINTAGE RADIO AM FM SW USB SD $24.99 $49.99",
+      "$130 OFF 39% OFF 2-SPEED TURNTABLE 5-IN-1 $199.99 $329.99",
+      "$20 & Under",
+      "$30 & Under",
+      "$50 & Under",
+      "$75 & Under",
+      "VIEW ALL FAVORITE DEALS",
+      "35% OFF GAMING CONTROLLER COMPATIBLE W/ SWITCH 2 $32.49 $49.99 SHOP NOW",
+      "35% OFF GAMEPAD SWITCH PC ANDROID IOS $29.24 $44.99 SHOP NOW",
+      "35% OFF PS5 FAST DUAL CHARGING DOCK $19.49 $29.99 SHOP NOW",
+      "35% OFF GAMING COMBO KEYBOARD, MOUSE+PAD, HEADSET $48.49 $69.99 SHOP NOW",
+      "TURNTABLES UP TO 35% OFF",
+      "CLASSIC ORIGINALS UP TO 45% OFF",
+      "SPEAKERS UP TO 55% OFF",
+      "GAMING UP TO 55% OFF",
+      "VIEW ALL FAVORITE TOYS",
+      "30% OFF RC DRONE 720P CAMERA 25-MINUTES FLIGHT $139.99 $199.99 SHOP NOW",
+      "30% OFF RC DRONE 720P CAMERA 16-MINUTES FLIGHT $104.99 $149.99 SHOP NOW",
+      "30% OFF REMOTE CONTROL TRAIL RACER $62.99 $89.99 SHOP NOW",
+      "30% OFF HELICUTE RC ARMORED CAR $48.99 $69.99 SHOP NOW",
+      "Everyday Connectivity Smart solutions for every device VIEW MORE",
+      "Control your Home, From Anywhere. Smart cameras, lights, plugs and more. VIEW MORE",
+      "CES 2027 Experience the world's biggest tech event like never before GET A PASS",
+      "About RadioShack",
+      "Blog"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}

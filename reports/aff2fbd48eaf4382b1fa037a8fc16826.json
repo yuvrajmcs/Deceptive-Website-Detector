@@ -1,0 +1,161 @@
+{
+  "id": "aff2fbd48eaf4382b1fa037a8fc16826",
+  "url": "https://www.primevideo.com/region/eu/storefront",
+  "final_url": "https://www.primevideo.com/region/eu/storefront",
+  "title": "Prime Video: Watch movies, TV shows, sports, and live TV",
+  "scanned_at": "2026-12-14T12:41:28+00:00",
+  "scan_status": "completed",
+  "warning": null,
+  "summary": "No indicators were found by the rules used. This does not show that the website is free of deceptive design.",
+  "verification_summary": {
+    "potential_indicators": 0,
+    "verified_discrepancy": 0,
+    "no_discrepancy_observed": 0,
+    "inconclusive": 0,
+    "not_tested": 0
+  },
+  "detector_errors": [],
+  "findings": [],
+  "other_checks": [],
+  "categories": [
+    {
+      "pattern": "preselection",
+      "title": "Preselection",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "confirmshaming",
+      "title": "Confirmshaming",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "false_urgency",
+      "title": "False urgency",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "scarcity",
+      "title": "Scarcity claims",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "visual_interference",
+      "title": "Visual interference",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "hidden_costs",
+      "title": "Hidden costs",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    },
+    {
+      "pattern": "obstruction",
+      "title": "Obstruction",
+      "findings": 0,
+      "checked": "page rules applied",
+      "tests": "not_tested"
+    }
+  ],
+  "collected": {
+    "buttons": 150,
+    "links": 149,
+    "inputs": 0,
+    "forms": 30
+  },
+  "extracted": {
+    "buttons": [
+      "Search Prime Video",
+      "EN",
+      "Profile, Settings, and Account",
+      "Move back to title number 12",
+      "Move forward to title number 2"
+    ],
+    "links": [
+      "Home",
+      "Home",
+      "Free to me",
+      "Movies",
+      "TV shows",
+      "Live TV",
+      "Subscriptions",
+      "Store",
+      "Categories",
+      "Join Prime",
+      "MAXTON HALL - The world between us",
+      "More details",
+      "Sacred Jewel",
+      "More details",
+      "Campus Diaries",
+      "More details",
+      "Nayyi Navelli",
+      "More details",
+      "Campus Beats",
+      "More details",
+      "See more",
+      "Lovely Runner",
+      "Guardian: The Lonely And Great God",
+      "Too Young To Love",
+      "Marry My Husband",
+      "Dr. Romantic",
+      "True Beauty",
+      "Penthouse",
+      "Doom At Your Service",
+      "Reply 1988",
+      "See more",
+      "Jujutsu Kaisen",
+      "Love Between Lines",
+      "Too Young To Love",
+      "Campus Beats",
+      "Shine On Me",
+      "Campus Diaries",
+      "Rise And Fall",
+      "Duniya Ki Thain Thain",
+      "Ishqa Ishqa"
+    ],
+    "choices": []
+  },
+  "blocked_requests": [
+    "POST https://unagi-eu.amazon.com/1/events/com.amazon.csm.csa.prod",
+    "POST https://unagi-eu.amazon.com/1/events/com.amazon.csm.csa.prod",
+    "POST https://unagi-eu.amazon.com/1/events/com.amazon.csm.customsg.prod",
+    "POST https://www.primevideo.com/region/eu/api/clientHandshake",
+    "POST https://unagi-eu.amazon.com/1/events/com.amazon.csm.csa.prod",
+    "POST https://www.primevideo.com/region/eu/auth/guest/register",
+    "POST https://unagi-eu.amazon.com/1/events/com.amazon.csm.csa.prod",
+    "POST https://unagi-eu.amazon.com/1/events/com.amazon.csm.nexusclient.prod",
+    "POST https://atv-ps-eu.primevideo.com/cdp/usage/ReportEvent?version=1&deviceTypeId=AOAGZA014O5RE&deviceId=Web&firmware=DVWebNode",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://www.primevideo.com/region/eu/api/enrichItemMetadata?",
+    "POST https://6e5351d7ad9e61e3eb9b7bb3b36ab3a0a41f44960fd9fe3157824a833d65bf7.us-east-1.prod.service.minerva.devices.a2z.com/v2/metric-batch",
+    "POST https://www.primevideo.com/region/eu/auth/guest/register",
+    "POST https://www.primevideo.com/region/eu/auth/guest/register",
+    "POST https://atv-ps-eu.primevideo.com/cdp/insights/reportEvent/v1/dvwebnode?deviceTypeId=AOAGZA014O5RE&deviceId=Web&gascEnabled=true&firmware=DVWebNode&attempt=1&entries=55&dropped_bulk=20"
+  ],
+  "proxy_events": [],
+  "has_screenshot": true,
+  "limitations": [
+    "Findings are indicators from a limited set of rules. They are not proof of intent, illegality or fraud.",
+    "Only the submitted page (and at most one linked next stage) was inspected.",
+    "Confidence values are hand-chosen heuristic scores, not measured probabilities.",
+    "Only English wording is recognised. Text inside images, iframes and shadow DOM is not analysed.",
+    "Websites can behave differently by region, account, device or time, and may block automated browsers.",
+    "For safety the scanner blocks all requests that send data, so some behaviour could not be observed."
+  ]
+}
